@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Velora Spa &amp; Wellness — Demo Concept</title>
+<style>
+:root{
+  --plum:#2B1530; --plum2:#3D1E45; --plum3:#1D0E22;
+  --cream:#FAF3E8; --cream2:#F3E7D3; --gold:#C9A24B; --gold2:#E4C87F;
+  --ink:#2A1A2E; --muted:#7A6A7E; --white:#FFFFFF;
+  --radius:24px; --radius-sm:16px;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:Georgia,'Times New Roman',serif;color:var(--ink);background:var(--cream);overflow-x:hidden;line-height:1.6}
+.sans{font-family:'Segoe UI',Helvetica,Arial,sans-serif}
+a{text-decoration:none;color:inherit}
+.wrap{max-width:1200px;margin:0 auto;padding:0 24px}
+.eyebrow{font-family:'Segoe UI',Helvetica,Arial,sans-serif;font-size:13px;letter-spacing:4px;text-transform:uppercase;color:var(--gold);font-weight:700}
+h1{font-size:clamp(48px,8vw,96px);line-height:1.02;font-weight:400}
+h2{font-size:clamp(34px,5vw,56px);line-height:1.1;font-weight:400}
+h3{font-size:22px;font-weight:400}
+p.lead{font-family:'Segoe UI',Helvetica,Arial,sans-serif;font-size:18px;color:var(--muted);max-width:560px}
+.btn{display:inline-block;font-family:'Segoe UI',Helvetica,Arial,sans-serif;font-weight:700;font-size:15px;padding:16px 32px;border-radius:999px;background:var(--gold);color:var(--plum3);transition:transform .2s}
+.btn:hover{transform:translateY(-2px)}
+.btn.ghost{background:transparent;color:var(--cream);border:1px solid rgba(250,243,232,.5)}
+.pill{display:inline-block;font-family:'Segoe UI',Helvetica,Arial,sans-serif;font-size:12px;font-weight:700;letter-spacing:2px;text-transform:uppercase;padding:8px 16px;border-radius:999px;border:1px solid var(--gold);color:var(--gold2)}
+.sample{font-family:'Segoe UI',Helvetica,Arial,sans-serif;font-size:11px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:var(--gold);background:rgba(201,162,75,.14);padding:3px 10px;border-radius:999px;white-space:nowrap}
+
+/* NAV */
+nav{position:sticky;top:0;z-index:50;background:rgba(29,14,34,.88);backdrop-filter:blur(14px);color:var(--cream)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;padding-top:16px;padding-bottom:16px;gap:16px;flex-wrap:wrap}
+.logo{font-size:26px;letter-spacing:2px}
+.logo span{color:var(--gold)}
+.navlinks{display:flex;gap:32px;font-family:'Segoe UI',Helvetica,Arial,sans-serif;font-size:14px}
+.navlinks a{opacity:.85}.navlinks a:hover{opacity:1;color:var(--gold2)}
+nav .btn{padding:12px 24px}
+
+/* HERO */
+.hero{background:radial-gradient(900px 600px at 85% 10%,rgba(201,162,75,.28),transparent 60%),radial-gradient(700px 500px at 5% 90%,rgba(122,60,140,.45),transparent 60%),linear-gradient(150deg,var(--plum2),var(--plum3));color:var(--cream);padding:96px 0 88px;position:relative;overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:56px;align-items:center}
+.hero h1 em{color:var(--gold2);font-style:italic}
+.hero p.lead{color:rgba(250,243,232,.75);margin:24px 0 32px}
+.hero-ctas{display:flex;gap:16px;flex-wrap:wrap;align-items:center}
+.hero-stats{display:flex;gap:40px;margin-top:48px;flex-wrap:wrap}
+.hero-stats div b{display:block;font-size:32px;font-weight:400;color:var(--gold2)}
+.hero-stats div span{font-family:'Segoe UI',Helvetica,Arial,sans-serif;font-size:13px;color:rgba(250,243,232,.65)}
+.hero-art{position:relative}
+.arch{height:560px;border-radius:280px 280px var(--radius) var(--radius);background:radial-gradient(400px 300px at 50% 20%,rgba(228,200,127,.55),transparent 65%),linear-gradient(170deg,#5A2E68,#2B1530 70%);border:1px solid rgba(201,162,75,.45);display:flex;align-items:center;justify-content:center;overflow:hidden}
+.chip{position:absolute;background:rgba(250,243,232,.96);color:var(--ink);border-radius:var(--radius-sm);padding:16px 20px;font-family:'Segoe UI',Helvetica,Arial,sans-serif;box-shadow:0 24px 48px rgba(0,0,0,.35)}
+.chip b{display:block;font-size:15px}
+.chip span{font-size:13px;color:var(--muted)}
+.chip.a{left:-24px;bottom:72px}
+.chip.b{right:-16px;top:56px}
+
+/* SECTIONS */
+section{padding:96px 0}
+.sec-head{max-width:680px;margin-bottom:56px}
+.sec-head h2{margin:16px 0}
+.grid{display:grid;gap:24px}
+.g3{grid-template-columns:repeat(3,1fr)}
+.g2{grid-template-columns:repeat(2,1fr)}
+.card{background:var(--white);border-radius:var(--radius);padding:32px;border:1px solid var(--cream2)}
+.card .icon{width:56px;height:56px;border-radius:50%;background:linear-gradient(140deg,var(--plum2),var(--plum));display:flex;align-items:center;justify-content:center;margin-bottom:24px}
+.card h3{margin-bottom:8px}
+.card p{font-family:'Segoe UI',Helvetica,Arial,sans-serif;font-size:15px;color:var(--muted)}
+.price-row{display:flex;align-items:center;justify-content:space-between;margin-top:24px;padding-top:16px;border-top:1px solid var(--cream2)}
+.price{font-size:26px;color:var(--plum)}
+.price small{font-family:'Segoe UI',Helvetica,Arial,sans-serif;font-size:12px;color:var(--muted)}
+.dur{font-family:'Segoe UI',Helvetica,Arial,sans-serif;font-size:13px;color:var(--muted)}
+
+/* RITUAL */
+.dark{background:linear-gradient(160deg,var(--plum2),var(--plum3));color:var(--cream)}
+.dark p.lead{color:rgba(250,243,232,.7)}
+.ritual{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}
+.ritual-art{height:520px;border-radius:var(--radius);background:radial-gradient(360px 260px at 30% 25%,rgba(228,200,127,.5),transparent 65%),radial-gradient(300px 300px at 80% 85%,rgba(122,60,140,.6),transparent 60%),linear-gradient(160deg,#4A2560,#24102B);border:1px solid rgba(201,162,75,.4);display:flex;align-items:center;justify-content:center}
+.steps{display:grid;gap:24px;margin-top:40px}
+.step{display:flex;gap:24px;align-items:flex-start}
+.step .num{flex:0 0 48px;width:48px;height:48px;border-radius:50%;border:1px solid var(--gold);color:var(--gold2);display:flex;align-items:center;justify-content:center;font-size:18px}
+.step h3{margin-bottom:4px}
+.step p{font-family:'Segoe UI',Helvetica,Arial,sans-serif;font-size:15px;color:rgba(250,243,232,.7)}
+
+/* THERAPISTS */
+.avatar{width:88px;height:88px;border-radius:50%;margin-bottom:24px;display:flex;align-items:center;justify-content:center;font-size:30px;color:var(--cream)}
+.av1{background:linear-gradient(140deg,#7A3C8C,#3D1E45)}
+.av2{background:linear-gradient(140deg,var(--gold),#8A6A24)}
+.av3{background:linear-gradient(140deg,#5A2E68,#2B1530)}
+.role{font-family:'Segoe UI',Helvetica,Arial,sans-serif;font-size:13px;letter-spacing:2px;text-transform:uppercase;color:var(--gold);font-weight:700}
+
+/* REVIEWS */
+.review .stars{color:var(--gold);letter-spacing:4px;font-size:18px;margin-bottom:16px}
+.review p{font-size:18px;font-style:italic;color:var(--ink)}
+.review .who{margin-top:24px;font-family:'Segoe UI',Helvetica,Arial,sans-serif;font-size:14px;color:var(--muted)}
+
+/* BOOKING */
+.book{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:start}
+form{background:var(--white);border-radius:var(--radius);padding:40px;border:1px solid var(--cream2);display:grid;gap:16px}
+label{font-family:'Segoe UI',Helvetica,Arial,sans-serif;font-size:13px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:var(--muted)}
+input,select,textarea{width:100%;padding:16px;border-radius:var(--radius-sm);border:1px solid var(--cream2);background:var(--cream);font-family:'Segoe UI',Helvetica,Arial,sans-serif;font-size:15px;color:var(--ink)}
+.slots{display:flex;gap:8px;flex-wrap:wrap}
+.slot{font-family:'Segoe UI',Helvetica,Arial,sans-serif;font-size:13px;font-weight:700;padding:10px 16px;border-radius:999px;border:1px solid var(--cream2);background:var(--cream)}
+.slot.on{background:var(--plum);color:var(--cream);border-color:var(--plum)}
+.form-note{font-family:'Segoe UI',Helvetica,Arial,sans-serif;font-size:13px;color:var(--muted)}
+.hours{background:var(--plum);color:var(--cream);border-radius:var(--radius);padding:40px}
+.hours table{width:100%;border-collapse:collapse;font-family:'Segoe UI',Helvetica,Arial,sans-serif;font-size:15px;margin-top:24px}
+.hours td{padding:12px 0;border-bottom:1px solid rgba(250,243,232,.15)}
+.hours td:last-child{text-align:right;color:var(--gold2)}
+
+/* FAQ */
+details{background:var(--white);border:1px solid var(--cream2);border-radius:var(--radius);padding:24px 32px;margin-bottom:16px}
+summary{cursor:pointer;font-size:19px;list-style:none}
+summary::-webkit-details-marker{display:none}
+details p{font-family:'Segoe UI',Helvetica,Arial,sans-serif;font-size:15px;color:var(--muted);margin-top:12px}
+
+/* CTA + FOOTER */
+.cta{background:radial-gradient(700px 400px at 50% 0%,rgba(201,162,75,.3),transparent 65%),linear-gradient(150deg,var(--plum2),var(--plum3));color:var(--cream);text-align:center;padding:104px 0}
+.cta p.lead{margin:24px auto 32px;color:rgba(250,243,232,.75)}
+footer{background:var(--plum3);color:rgba(250,243,232,.7);padding:56px 0;font-family:'Segoe UI',Helvetica,Arial,sans-serif;font-size:14px}
+footer .wrap{display:flex;justify-content:space-between;gap:32px;flex-wrap:wrap}
+footer .logo{color:var(--cream)}
+
+@media(max-width:900px){
+  .hero .wrap,.ritual,.book{grid-template-columns:1fr}
+  .g3{grid-template-columns:repeat(2,1fr)}
+  .navlinks{display:none}
+  .arch{height:440px}
+  .chip.a{left:8px}.chip.b{right:8px}
+  section{padding:72px 0}
+}
+@media(max-width:560px){
+  .g3,.g2{grid-template-columns:1fr}
+  .hero{padding:64px 0}
+  .hero-stats{gap:24px}
+  form,.hours{padding:28px}
+  form .btn{width:100%;text-align:center}
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <div class="logo">VEL<span>ORA</span></div>
+    <div class="navlinks">
+      <a href="#treatments">Treatments</a>
+      <a href="#ritual">The Ritual</a>
+      <a href="#therapists">Therapists</a>
+      <a href="#reviews">Reviews</a>
+      <a href="#faq">FAQ</a>
+    </div>
+    <a class="btn" href="#book">Book a Visit</a>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap">
+    <div>
+      <span class="pill">Spa &amp; Wellness · Demo Concept</span>
+      <h1 style="margin-top:24px">Slow down.<br><em>Glow</em> returns.</h1>
+      <p class="lead">Velora is a calm, premium spa concept — signature massages, glow facials and quiet rituals, bookable in under a minute from your phone.</p>
+      <div class="hero-ctas">
+        <a class="btn" href="#book">Book Your Ritual</a>
+        <a class="btn ghost" href="#treatments">View Treatments</a>
+      </div>
+      <div class="hero-stats">
+        <div><b>4.9/5</b><span>Guest rating <span class="sample">Sample</span></span></div>
+        <div><b>12+</b><span>Signature rituals</span></div>
+        <div><b>7 days</b><span>Open every week</span></div>
+      </div>
+    </div>
+    <div class="hero-art">
+      <div class="arch">
+        <svg width="220" height="220" viewBox="0 0 220 220" fill="none" aria-hidden="true">
+          <circle cx="110" cy="110" r="86" stroke="#E4C87F" stroke-width="1.5" opacity=".7"/>
+          <circle cx="110" cy="110" r="62" stroke="#C9A24B" stroke-width="1.5" opacity=".8"/>
+          <path d="M110 52 C132 84 132 118 110 150 C88 118 88 84 110 52Z" fill="#E4C87F" opacity=".9"/>
+          <path d="M62 96 C92 104 104 124 110 152 C82 146 66 126 62 96Z" fill="#C9A24B" opacity=".75"/>
+          <path d="M158 96 C128 104 116 124 110 152 C138 146 154 126 158 96Z" fill="#C9A24B" opacity=".75"/>
+        </svg>
+      </div>
+      <div class="chip a"><b>Next opening · Today 4:30 PM</b><span>Signature Glow Facial <span class="sample">Sample</span></span></div>
+      <div class="chip b"><b>★★★★★ 4.9</b><span>“Pure calm, start to finish.” <span class="sample">Sample review</span></span></div>
+    </div>
+  </div>
+</header>
+
+<section id="treatments">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="eyebrow">Treatments</div>
+      <h2>Rituals for body &amp; mind</h2>
+      <p class="lead">Clear prices, clear durations — no guessing before you book. All prices below are sample prices for this demo concept.</p>
+    </div>
+    <div class="grid g3">
+      <div class="card">
+        <div class="icon"><svg width="26" height="26" viewBox="0 0 24 24" fill="none"><path d="M12 3c3 4 3 8 0 12-3-4-3-8 0-12Z" fill="#E4C87F"/><path d="M5 10c4 1 6 3 7 7-4-1-6-3-7-7Z" fill="#C9A24B"/><path d="M19 10c-4 1-6 3-7 7 4-1 6-3 7-7Z" fill="#C9A24B"/></svg></div>
+        <h3>Signature Glow Facial</h3>
+        <p>Deep cleanse, gentle exfoliation and a gold-leaf finish for instant radiance.</p>
+        <div class="price-row"><div class="price">$89 <small>sample from</small></div><div class="dur">75 min</div></div>
+      </div>
+      <div class="card">
+        <div class="icon"><svg width="26" height="26" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="8" stroke="#E4C87F" stroke-width="1.6"/><circle cx="12" cy="12" r="3.5" fill="#C9A24B"/></svg></div>
+        <h3>Velora Stone Massage</h3>
+        <p>Warm basalt stones and slow, deep strokes that melt a week of tension.</p>
+        <div class="price-row"><div class="price">$119 <small>sample from</small></div><div class="dur">90 min</div></div>
+      </div>
+      <div class="card">
+        <div class="icon"><svg width="26" height="26" viewBox="0 0 24 24" fill="none"><path d="M4 16c4-6 12-6 16 0" stroke="#E4C87F" stroke-width="1.6" stroke-linecap="round"/><path d="M7 20c3-4 7-4 10 0" stroke="#C9A24B" stroke-width="1.6" stroke-linecap="round"/><circle cx="12" cy="7" r="2.4" fill="#E4C87F"/></svg></div>
+        <h3>Aromatherapy Escape</h3>
+        <p>Custom-blended oils, breathwork and a full-body relaxation massage.</p>
+        <div class="price-row"><div class="price">$99 <small>sample from</small></div><div class="dur">60 min</div></div>
+      </div>
+      <div class="card">
+        <div class="icon"><svg width="26" height="26" viewBox="0 0 24 24" fill="none"><path d="M12 4v16M6 8c2 2 4 3 6 3s4-1 6-3M6 16c2-2 4-3 6-3s4 1 6 3" stroke="#E4C87F" stroke-width="1.6" stroke-linecap="round"/></svg></div>
+        <h3>Deep Tissue Renewal</h3>
+        <p>Focused pressure for athletes and desk workers — back, neck and shoulders.</p>
+        <div class="price-row"><div class="price">$109 <small>sample from</small></div><div class="dur">60 min</div></div>
+      </div>
+      <div class="card">
+        <div class="icon"><svg width="26" height="26" viewBox="0 0 24 24" fill="none"><path d="M5 19C5 11 10 5 19 5c0 9-6 14-14 14Z" stroke="#E4C87F" stroke-width="1.6"/><path d="M5 19C8 14 12 10 17 7" stroke="#C9A24B" stroke-width="1.6" stroke-linecap="round"/></svg></div>
+        <h3>Botanical Body Polish</h3>
+        <p>Sugar-and-herb exfoliation, warm wrap and a silk-finish moisture ritual.</p>
+        <div class="price-row"><div class="price">$129 <small>sample from</small></div><div class="dur">90 min</div></div>
+      </div>
+      <div class="card">
+        <div class="icon"><svg width="26" height="26" viewBox="0 0 24 24" fill="none"><circle cx="8.5" cy="12" r="4.5" stroke="#E4C87F" stroke-width="1.6"/><circle cx="15.5" cy="12" r="4.5" stroke="#C9A24B" stroke-width="1.6"/></svg></div>
+        <h3>Couples’ Retreat</h3>
+        <p>Side-by-side massages in the garden suite, herbal tea and quiet time after.</p>
+        <div class="price-row"><div class="price">$219 <small>sample from</small></div><div class="dur">90 min · 2 guests</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="dark" id="ritual">
+  <div class="wrap ritual">
+    <div class="ritual-art">
+      <svg width="260" height="260" viewBox="0 0 260 260" fill="none" aria-hidden="true">
+        <circle cx="130" cy="130" r="104" stroke="#E4C87F" stroke-width="1.2" opacity=".55"/>
+        <circle cx="130" cy="130" r="78" stroke="#C9A24B" stroke-width="1.2" opacity=".7"/>
+        <path d="M130 62 C156 100 156 142 130 180 C104 142 104 100 130 62Z" fill="#E4C87F" opacity=".9"/>
+        <path d="M74 114 C110 124 124 148 130 182 C96 174 78 150 74 114Z" fill="#C9A24B" opacity=".7"/>
+        <path d="M186 114 C150 124 136 148 130 182 C164 174 182 150 186 114Z" fill="#C9A24B" opacity=".7"/>
+      </svg>
+    </div>
+    <div>
+      <div class="eyebrow">The Velora Ritual</div>
+      <h2 style="margin:16px 0">Every visit, a small ceremony</h2>
+      <p class="lead">From the first cup of herbal tea to the quiet room after — the details are the treatment.</p>
+      <div class="steps">
+        <div class="step"><div class="num">1</div><div><h3>Arrive &amp; unwind</h3><p>Warm towel, herbal tea and a short consultation about what your body needs today.</p></div></div>
+        <div class="step"><div class="num">2</div><div><h3>Your ritual</h3><p>Your therapist tailors pressure, oils and pace — you simply breathe and let go.</p></div></div>
+        <div class="step"><div class="num">3</div><div><h3>Quiet room</h3><p>Rest with fruit-infused water before stepping back into the day, glowing.</p></div></div>
+      </div>
+      <p style="margin-top:32px"><span class="sample">Sample ritual copy</span></p>
+    </div>
+  </div>
+</section>
+
+<section id="therapists">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="eyebrow">Therapists</div>
+      <h2>Hands you can trust</h2>
+      <p class="lead">Sample therapist profiles for this demo concept.</p>
+    </div>
+    <div class="grid g3">
+      <div class="card"><div class="avatar av1">A</div><div class="role">Lead Therapist</div><h3 style="margin:8px 0">Amara <span class="sample">Sample</span></h3><p>10 years in luxury spas. Specialises in stone therapy and deep relaxation.</p></div>
+      <div class="card"><div class="avatar av2">L</div><div class="role">Skin Specialist</div><h3 style="margin:8px 0">Lena <span class="sample">Sample</span></h3><p>Glow facials and botanical skincare, tailored to sensitive skin.</p></div>
+      <div class="card"><div class="avatar av3">M</div><div class="role">Massage Therapist</div><h3 style="margin:8px 0">Mira <span class="sample">Sample</span></h3><p>Deep tissue and sports recovery for runners, lifters and desk workers.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="reviews" style="background:var(--cream2)">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="eyebrow">Guest Words</div>
+      <h2>Calm, remembered</h2>
+      <p class="lead">Sample reviews shown for this demo concept.</p>
+    </div>
+    <div class="grid g3">
+      <div class="card review"><div class="stars">★★★★★</div><p>“I walked in wired and walked out floating. The stone massage is the best hour of my month.”</p><div class="who">— Sample guest <span class="sample">Sample review</span></div></div>
+      <div class="card review"><div class="stars">★★★★★</div><p>“Booking took one minute, and the glow facial had my skin lit for a week.”</p><div class="who">— Sample guest <span class="sample">Sample review</span></div></div>
+      <div class="card review"><div class="stars">★★★★★</div><p>“Quiet, beautiful, unhurried. Velora is my reset button now.”</p><div class="who">— Sample guest <span class="sample">Sample review</span></div></div>
+    </div>
+  </div>
+</section>
+
+<section id="book">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="eyebrow">Booking</div>
+      <h2>Reserve your hour of calm</h2>
+      <p class="lead">Pick a treatment and a time — the spa confirms your slot by phone. Demo form: nothing is sent.</p>
+    </div>
+    <div class="book">
+      <form onsubmit="return false">
+        <div><label for="name">Your name</label><input id="name" type="text" placeholder="Full name"></div>
+        <div><label for="phone">Phone</label><input id="phone" type="tel" placeholder="+1 555 000 0000"></div>
+        <div><label for="treatment">Treatment</label>
+          <select id="treatment">
+            <option>Signature Glow Facial — 75 min</option>
+            <option>Velora Stone Massage — 90 min</option>
+            <option>Aromatherapy Escape — 60 min</option>
+            <option>Deep Tissue Renewal — 60 min</option>
+            <option>Botanical Body Polish — 90 min</option>
+            <option>Couples’ Retreat — 90 min</option>
+          </select>
+        </div>
+        <div><label>Preferred time <span class="sample">Sample slots</span></label>
+          <div class="slots" style="margin-top:8px">
+            <span class="slot">10:00 AM</span><span class="slot on">12:30 PM</span><span class="slot">3:00 PM</span><span class="slot">4:30 PM</span><span class="slot">6:00 PM</span>
+          </div>
+        </div>
+        <div><label for="notes">Notes (optional)</label><textarea id="notes" rows="3" placeholder="Pressure preference, allergies, occasion…"></textarea></div>
+        <button class="btn" type="submit" style="border:none;cursor:pointer">Request Booking</button>
+        <p class="form-note">Demo concept form — no data is collected or sent. The spa would confirm your slot by phone.</p>
+      </form>
+      <div>
+        <div class="hours">
+          <div class="eyebrow">Visit</div>
+          <h3 style="font-size:28px;margin-top:12px">Opening hours <span class="sample">Sample</span></h3>
+          <table>
+            <tr><td>Monday – Friday</td><td>10:00 AM – 8:00 PM</td></tr>
+            <tr><td>Saturday</td><td>9:00 AM – 9:00 PM</td></tr>
+            <tr><td>Sunday</td><td>10:00 AM – 6:00 PM</td></tr>
+          </table>
+          <p class="sans" style="margin-top:24px;font-size:15px;color:rgba(250,243,232,.75)">Sample address: 128 Lotus Lane, Suite 4<br>Sample phone: +1 (555) 010-2840</p>
+        </div>
+        <div class="steps" style="margin-top:32px">
+          <div class="step"><div class="num" style="color:var(--gold);border-color:var(--gold)">1</div><div><h3>Choose your ritual</h3><p style="color:var(--muted)">Pick a treatment and a time that suits your day.</p></div></div>
+          <div class="step"><div class="num" style="color:var(--gold);border-color:var(--gold)">2</div><div><h3>We confirm by phone</h3><p style="color:var(--muted)">A quick call locks in your slot — no payment needed to reserve.</p></div></div>
+          <div class="step"><div class="num" style="color:var(--gold);border-color:var(--gold)">3</div><div><h3>Arrive &amp; glow</h3><p style="color:var(--muted)">Come 10 minutes early for tea and your consultation.</p></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="faq" style="background:var(--cream2)">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="eyebrow">FAQ</div>
+      <h2>Before you visit</h2>
+    </div>
+    <details open><summary>How do I book?</summary><p>Choose a treatment and preferred time above; the spa confirms your slot by phone. This demo form sends nothing.</p></details>
+    <details><summary>What should I bring?</summary><p>Just yourself — robes, slippers, towels and lockers are provided. Arrive 10 minutes early to unwind.</p></details>
+    <details><summary>Can I reschedule?</summary><p>Yes — sample policy: free rescheduling up to 6 hours before your appointment.</p></details>
+    <details><summary>Do you offer gift cards?</summary><p>Sample answer: gift cards for any treatment or amount, delivered instantly by email.</p></details>
+  </div>
+</section>
+
+<section class="cta">
+  <div class="wrap">
+    <span class="pill">Velora Spa &amp; Wellness</span>
+    <h2 style="margin-top:24px">Your calm is one tap away</h2>
+    <p class="lead">Book a ritual today and give your week a softer ending.</p>
+    <a class="btn" href="#book">Book Your Visit</a>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div>
+      <div class="logo">VEL<span style="color:var(--gold)">ORA</span></div>
+      <p style="margin-top:12px">Demo concept by Riyadreacts — sample copy.</p>
+    </div>
+    <div>
+      <p>Treatments · Ritual · Therapists · Booking</p>
+      <p style="margin-top:8px">Sample address &amp; phone — not a live business.</p>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>

@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Clarity Dental Studio — Demo Concept</title>
+<style>
+:root{
+  --bg:#05202B; --bg2:#07303F; --surface:#0A3D4F; --surface2:#0E4A5E;
+  --ink:#F2FAFB; --muted:#A8CBD3; --accent:#19D3DA; --accent2:#FFC61A;
+  --radius:24px; --radius-s:16px;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;background:var(--bg);color:var(--ink);overflow-x:hidden;line-height:1.55}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1200px;margin:0 auto;padding:0 24px}
+.eyebrow{font-size:13px;letter-spacing:.22em;text-transform:uppercase;color:var(--accent);font-weight:700}
+h1{font-size:clamp(44px,7vw,84px);line-height:1.02;letter-spacing:-.02em;font-weight:800}
+h2{font-size:clamp(32px,4.5vw,52px);line-height:1.08;letter-spacing:-.015em;font-weight:800}
+h3{font-size:20px;font-weight:700;line-height:1.3}
+p.lead{font-size:19px;color:var(--muted);max-width:560px}
+.btn{display:inline-block;padding:16px 32px;border-radius:999px;font-weight:700;font-size:16px;border:0;cursor:pointer}
+.btn-accent{background:var(--accent);color:#04222B}
+.btn-ghost{background:transparent;color:var(--ink);border:1.5px solid rgba(255,255,255,.35)}
+.pill{display:inline-block;padding:6px 14px;border-radius:999px;font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase}
+.pill-sample{background:rgba(255,198,26,.16);color:var(--accent2);border:1px solid rgba(255,198,26,.45)}
+section{padding:96px 0}
+.sec-head{max-width:640px;margin-bottom:48px}
+.sec-head h2{margin:16px 0}
+.sec-head p{color:var(--muted);font-size:18px}
+
+/* NAV */
+nav{position:sticky;top:0;z-index:50;background:rgba(5,32,43,.86);backdrop-filter:blur(14px);border-bottom:1px solid rgba(255,255,255,.08)}
+.nav-in{display:flex;align-items:center;justify-content:space-between;padding:16px 24px;max-width:1200px;margin:0 auto;gap:16px}
+.logo{display:flex;align-items:center;gap:12px;font-weight:800;font-size:19px;white-space:nowrap}
+.logo-mark{width:40px;height:40px;border-radius:12px;background:linear-gradient(135deg,var(--accent),#0E7C8C);display:grid;place-items:center;flex:none}
+.nav-links{display:flex;gap:32px;color:var(--muted);font-size:15px;font-weight:600}
+.nav-cta{padding:12px 24px;font-size:15px;white-space:nowrap}
+
+/* HERO */
+.hero{position:relative;padding:88px 0 96px;background:radial-gradient(720px 480px at 82% 18%,rgba(25,211,218,.28),transparent 62%),radial-gradient(560px 420px at 8% 90%,rgba(255,198,26,.12),transparent 60%),linear-gradient(160deg,var(--bg2),var(--bg) 68%)}
+.hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:56px;align-items:center}
+.hero h1 span{color:var(--accent)}
+.hero .lead{margin:24px 0 32px}
+.hero-ctas{display:flex;gap:16px;flex-wrap:wrap;margin-bottom:40px}
+.hero-stats{display:flex;gap:40px;flex-wrap:wrap}
+.stat b{display:block;font-size:28px;font-weight:800}
+.stat span{font-size:13px;color:var(--muted)}
+.hero-card{background:linear-gradient(150deg,var(--surface2),var(--surface));border:1px solid rgba(255,255,255,.1);border-radius:var(--radius);padding:32px;box-shadow:0 32px 64px rgba(0,0,0,.42)}
+.hero-card .smile{border-radius:var(--radius-s);background:radial-gradient(420px 260px at 50% 0%,rgba(25,211,218,.5),transparent 70%),linear-gradient(160deg,#0E5A6E,#07303F);padding:40px 24px;text-align:center;margin-bottom:24px}
+.slot-row{display:flex;justify-content:space-between;align-items:center;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.09);border-radius:var(--radius-s);padding:16px 20px;margin-top:12px}
+.slot-row b{font-size:16px}.slot-row span{color:var(--muted);font-size:14px}
+.slot-tag{background:var(--accent);color:#04222B;font-size:12px;font-weight:800;padding:5px 12px;border-radius:999px;white-space:nowrap}
+
+/* SERVICES */
+.svc-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.card{background:var(--surface);border:1px solid rgba(255,255,255,.08);border-radius:var(--radius);padding:32px}
+.card .icon{width:56px;height:56px;border-radius:16px;background:rgba(25,211,218,.14);display:grid;place-items:center;margin-bottom:20px}
+.card p{color:var(--muted);font-size:15px;margin:10px 0 20px}
+.price-row{display:flex;justify-content:space-between;align-items:center;border-top:1px solid rgba(255,255,255,.09);padding-top:18px}
+.price{font-size:24px;font-weight:800;color:var(--accent)}
+.price small{display:block;font-size:11px;color:var(--muted);font-weight:600;letter-spacing:.06em;text-transform:uppercase}
+
+/* TREATMENT DETAIL */
+.detail{background:linear-gradient(150deg,var(--bg2),var(--bg))}
+.detail-grid{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}
+.detail-visual{border-radius:var(--radius);background:radial-gradient(480px 340px at 50% 12%,rgba(25,211,218,.4),transparent 68%),linear-gradient(160deg,#0E5A6E,#05202B);border:1px solid rgba(255,255,255,.1);padding:48px 32px;text-align:center}
+.detail-visual .big-price{font-size:56px;font-weight:800;margin:16px 0 4px}
+.steps{list-style:none;margin-top:32px;display:grid;gap:16px}
+.steps li{display:flex;gap:16px;align-items:flex-start;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.08);border-radius:var(--radius-s);padding:18px 20px}
+.step-n{flex:none;width:36px;height:36px;border-radius:50%;background:var(--accent);color:#04222B;font-weight:800;display:grid;place-items:center}
+.steps b{display:block;font-size:16px}.steps span{color:var(--muted);font-size:14px}
+
+/* DOCTORS */
+.doc-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.doc{text-align:left}
+.avatar{width:88px;height:88px;border-radius:50%;display:grid;place-items:center;font-size:30px;font-weight:800;color:#04222B;margin-bottom:20px}
+.doc .role{color:var(--accent);font-size:14px;font-weight:700;margin:4px 0 10px}
+.doc p{color:var(--muted);font-size:15px}
+
+/* REVIEWS */
+.reviews{background:linear-gradient(150deg,var(--bg2),var(--bg))}
+.rev-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.stars{color:var(--accent2);letter-spacing:3px;font-size:17px;margin-bottom:16px}
+.rev p{color:#D9ECEF;font-size:16px;margin-bottom:20px}
+.rev .who{display:flex;justify-content:space-between;align-items:center;border-top:1px solid rgba(255,255,255,.09);padding-top:16px}
+.rev .who b{font-size:15px}.rev .who span{display:block;color:var(--muted);font-size:13px}
+
+/* BOOKING */
+.book-grid{display:grid;grid-template-columns:.92fr 1.08fr;gap:56px;align-items:start}
+.hours{margin-top:32px;background:var(--surface);border:1px solid rgba(255,255,255,.08);border-radius:var(--radius);padding:28px}
+.hours table{width:100%;border-collapse:collapse;font-size:15px}
+.hours td{padding:10px 0;border-bottom:1px solid rgba(255,255,255,.07)}
+.hours td:last-child{text-align:right;color:var(--muted)}
+.hours tr:last-child td{border-bottom:0}
+.map-block{margin-top:24px;border-radius:var(--radius);border:1px dashed rgba(25,211,218,.5);background:repeating-linear-gradient(45deg,rgba(25,211,218,.05) 0 16px,transparent 16px 32px);padding:36px 24px;text-align:center;color:var(--muted)}
+form.book{background:var(--surface);border:1px solid rgba(255,255,255,.1);border-radius:var(--radius);padding:36px}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+label{display:block;font-size:13px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);margin-bottom:8px}
+input,select,textarea{width:100%;padding:15px 16px;border-radius:var(--radius-s);border:1.5px solid rgba(255,255,255,.16);background:rgba(255,255,255,.05);color:var(--ink);font-size:16px;font-family:inherit}
+select option{color:#111}
+.full{grid-column:1/-1}
+.form-note{color:var(--muted);font-size:14px;margin:18px 0}
+form .btn{width:100%;text-align:center}
+
+/* FAQ */
+.faq-list{max-width:820px;display:grid;gap:16px}
+details{background:var(--surface);border:1px solid rgba(255,255,255,.08);border-radius:var(--radius-s);padding:22px 26px}
+summary{font-weight:700;font-size:17px;cursor:pointer;list-style:none}
+summary::-webkit-details-marker{display:none}
+details p{color:var(--muted);margin-top:12px;font-size:15px}
+
+/* CTA + FOOTER */
+.cta{background:radial-gradient(640px 360px at 50% 0%,rgba(25,211,218,.3),transparent 65%),linear-gradient(160deg,var(--surface2),var(--bg2));border-radius:var(--radius);padding:72px 40px;text-align:center;margin-bottom:96px}
+.cta h2{margin:16px auto;max-width:640px}
+.cta p{color:var(--muted);max-width:520px;margin:0 auto 32px;font-size:18px}
+footer{border-top:1px solid rgba(255,255,255,.09);padding:48px 0;color:var(--muted);font-size:14px}
+.foot{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap}
+footer .demo-note{margin-top:24px;padding-top:24px;border-top:1px solid rgba(255,255,255,.07)}
+
+@media(max-width:900px){
+  .hero-grid,.detail-grid,.book-grid{grid-template-columns:1fr}
+  .svc-grid,.doc-grid,.rev-grid{grid-template-columns:1fr 1fr}
+  .nav-links{display:none}
+  section{padding:72px 0}
+}
+@media(max-width:600px){
+  .svc-grid,.doc-grid,.rev-grid,.form-grid{grid-template-columns:1fr}
+  .hero{padding:56px 0 72px}
+  .hero-ctas .btn{flex:1;text-align:center}
+  .hero-stats{gap:24px}
+  form.book{padding:26px 20px}
+  .cta{padding:52px 24px}
+  .logo{font-size:16px}
+  .nav-cta{padding:10px 18px}
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-in">
+    <a class="logo" href="#">
+      <span class="logo-mark"><svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M12 3c-2 0-2.6.8-4.4.8C5 3.8 3.4 5.6 3.4 8c0 1.7.8 2.9 1.3 4.6.5 1.8.8 4 1.2 5.9.3 1.4 1.9 1.6 2.5.3.5-1.1.8-3.4 3.6-3.4s3.1 2.3 3.6 3.4c.6 1.3 2.2 1.1 2.5-.3.4-1.9.7-4.1 1.2-5.9.5-1.7 1.3-2.9 1.3-4.6 0-2.4-1.6-4.2-4.2-4.2C14.6 3.8 14 3 12 3Z" fill="#04222B"/></svg></span>
+      Clarity Dental Studio
+    </a>
+    <div class="nav-links">
+      <a href="#services">Services</a><a href="#treatment">Implants</a><a href="#doctors">Doctors</a><a href="#reviews">Reviews</a><a href="#faq">FAQ</a>
+    </div>
+    <a class="btn btn-accent nav-cta" href="#book">Book a visit</a>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <span class="pill pill-sample">Demo concept</span>
+      <h1 style="margin-top:20px">A clearer smile, <span>without the guesswork.</span></h1>
+      <p class="lead">Transparent prices, gentle treatment, and booking in under a minute. See exactly what your visit includes — before you sit in the chair.</p>
+      <div class="hero-ctas">
+        <a class="btn btn-accent" href="#book">Book an appointment</a>
+        <a class="btn btn-ghost" href="#services">See services &amp; prices</a>
+      </div>
+      <div class="hero-stats">
+        <div class="stat"><b>4.9/5</b><span>Sample rating</span></div>
+        <div class="stat"><b>Same-week</b><span>Sample availability</span></div>
+        <div class="stat"><b>15+ yrs</b><span>Sample experience</span></div>
+      </div>
+    </div>
+    <div class="hero-card">
+      <div class="smile">
+        <svg width="150" height="86" viewBox="0 0 150 86" fill="none"><path d="M12 14c14 34 36 52 63 52s49-18 63-52" stroke="#19D3DA" stroke-width="9" stroke-linecap="round"/><path d="M34 44c10 14 24 22 41 22s31-8 41-22" stroke="#FFC61A" stroke-width="6" stroke-linecap="round" opacity=".85"/></svg>
+        <h3 style="margin-top:14px">Next available slots</h3>
+        <p style="color:var(--muted);font-size:14px">Sample schedule — the clinic confirms by phone.</p>
+      </div>
+      <div class="slot-row"><div><b>Tomorrow · 10:30 AM</b><br><span>Cleaning &amp; check-up</span></div><span class="slot-tag">Open</span></div>
+      <div class="slot-row"><div><b>Tomorrow · 4:00 PM</b><br><span>Whitening consult</span></div><span class="slot-tag">Open</span></div>
+      <div class="slot-row"><div><b>Friday · 11:15 AM</b><br><span>Implant assessment</span></div><span class="slot-tag">Open</span></div>
+    </div>
+  </div>
+</header>
+
+<section id="services">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow">Services</span>
+      <h2>Everything your smile needs, priced up front.</h2>
+      <p>No surprise bills. Every price below is a sample starting price — your exact quote is confirmed at your visit.</p>
+    </div>
+    <div class="svc-grid">
+      <article class="card">
+        <div class="icon"><svg width="28" height="28" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="8" stroke="#19D3DA" stroke-width="2.4"/><path d="M8.5 12.5 11 15l4.5-5" stroke="#19D3DA" stroke-width="2.4" stroke-linecap="round"/></svg></div>
+        <h3>Cleaning &amp; Check-up</h3>
+        <p>Full exam, gentle scale and polish, and a clear plan if anything needs attention.</p>
+        <div class="price-row"><div class="price">$89<small>Sample from</small></div><span class="pill pill-sample">Sample</span></div>
+      </article>
+      <article class="card">
+        <div class="icon"><svg width="28" height="28" viewBox="0 0 24 24" fill="none"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8L12 3Z" stroke="#19D3DA" stroke-width="2.2" stroke-linejoin="round"/></svg></div>
+        <h3>Teeth Whitening</h3>
+        <p>Professional brightening in one visit, with shade matching and aftercare included.</p>
+        <div class="price-row"><div class="price">$299<small>Sample from</small></div><span class="pill pill-sample">Sample</span></div>
+      </article>
+      <article class="card">
+        <div class="icon"><svg width="28" height="28" viewBox="0 0 24 24" fill="none"><path d="M9 4h6l-.7 5H9.7L9 4Z" stroke="#19D3DA" stroke-width="2.2"/><path d="M10 9l.8 4h2.4L14 9M10.8 13l.5 3.4h1.4l.5-3.4M11.3 16.4l.4 3.1h.6l.4-3.1" stroke="#19D3DA" stroke-width="2.2" stroke-linecap="round"/></svg></div>
+        <h3>Dental Implants</h3>
+        <p>A permanent, natural-feeling replacement — planned digitally, placed gently.</p>
+        <div class="price-row"><div class="price">$1,899<small>Sample from</small></div><span class="pill pill-sample">Sample</span></div>
+      </article>
+      <article class="card">
+        <div class="icon"><svg width="28" height="28" viewBox="0 0 24 24" fill="none"><path d="M4 15c2.5 3.4 5.2 5 8 5s5.5-1.6 8-5" stroke="#19D3DA" stroke-width="2.4" stroke-linecap="round"/><path d="M4 9c2.5-2.8 5.2-4 8-4s5.5 1.2 8 4" stroke="#19D3DA" stroke-width="2.4" stroke-linecap="round" opacity=".55"/></svg></div>
+        <h3>Clear Aligners</h3>
+        <p>Straighten discreetly with a preview of your future smile before you commit.</p>
+        <div class="price-row"><div class="price">$3,499<small>Sample from</small></div><span class="pill pill-sample">Sample</span></div>
+      </article>
+      <article class="card">
+        <div class="icon"><svg width="28" height="28" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="8.5" stroke="#19D3DA" stroke-width="2.4"/><circle cx="9" cy="10" r="1.3" fill="#19D3DA"/><circle cx="15" cy="10" r="1.3" fill="#19D3DA"/><path d="M8.5 14.5c1 1.4 2.2 2 3.5 2s2.5-.6 3.5-2" stroke="#19D3DA" stroke-width="2.2" stroke-linecap="round"/></svg></div>
+        <h3>Kids' Dentistry</h3>
+        <p>Calm, friendly first visits that make children actually look forward to the dentist.</p>
+        <div class="price-row"><div class="price">$59<small>Sample from</small></div><span class="pill pill-sample">Sample</span></div>
+      </article>
+      <article class="card">
+        <div class="icon"><svg width="28" height="28" viewBox="0 0 24 24" fill="none"><path d="M13 3 5 13.5h5L9.5 21 18 10h-5.2L13 3Z" stroke="#19D3DA" stroke-width="2.2" stroke-linejoin="round"/></svg></div>
+        <h3>Emergency Care</h3>
+        <p>Tooth pain, a chip, a lost filling — same-day relief slots kept open every morning.</p>
+        <div class="price-row"><div class="price">$49<small>Sample from</small></div><span class="pill pill-sample">Sample</span></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="detail" id="treatment">
+  <div class="wrap detail-grid">
+    <div class="detail-visual">
+      <span class="pill pill-sample">Sample pricing</span>
+      <div class="big-price">$1,899</div>
+      <p style="color:var(--muted)">Sample implant package — assessment, implant, crown and follow-ups included.</p>
+      <svg width="170" height="120" viewBox="0 0 170 120" fill="none" style="margin-top:28px"><path d="M62 14h46l-5 30H67L62 14Z" fill="rgba(25,211,218,.9)"/><path d="M70 44l5 24h20l5-24M75 68l4 22h12l4-22M79 90l3 18h6l3-18" stroke="#19D3DA" stroke-width="6" stroke-linecap="round"/></svg>
+    </div>
+    <div>
+      <span class="eyebrow">Treatment detail</span>
+      <h2 style="margin:16px 0">The implant journey, step by step.</h2>
+      <p style="color:var(--muted);font-size:18px">One missing tooth should not mean months of confusion. Here is exactly how treatment flows at Clarity.</p>
+      <ol class="steps">
+        <li><span class="step-n">1</span><div><b>Assessment &amp; 3D scan</b><span>We check bone health and plan the exact position digitally. Sample duration: 45 minutes.</span></div></li>
+        <li><span class="step-n">2</span><div><b>Gentle placement</b><span>The implant is placed under local anaesthetic. Most patients return to work the next day.</span></div></li>
+        <li><span class="step-n">3</span><div><b>Healing &amp; check-ins</b><span>Scheduled reviews while the implant bonds — included in the sample package price.</span></div></li>
+        <li><span class="step-n">4</span><div><b>Your final crown</b><span>A shade-matched crown that looks, feels and chews like your own tooth.</span></div></li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<section id="doctors">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow">Meet the team</span>
+      <h2>Doctors who explain before they treat.</h2>
+      <p>Sample profiles for this demo concept.</p>
+    </div>
+    <div class="doc-grid">
+      <article class="card doc">
+        <div class="avatar" style="background:linear-gradient(135deg,#19D3DA,#0E7C8C)">SM</div>
+        <h3>Dr. Sarah Mitchell</h3><div class="role">Principal Dentist · Sample</div>
+        <p>Implants and full-smile restoration. Known for walking patients through every option before any decision.</p>
+      </article>
+      <article class="card doc">
+        <div class="avatar" style="background:linear-gradient(135deg,#FFC61A,#E08A00)">JO</div>
+        <h3>Dr. James Okafor</h3><div class="role">Cosmetic Dentist · Sample</div>
+        <p>Aligners, whitening and veneers — subtle, natural results that still look like you.</p>
+      </article>
+      <article class="card doc">
+        <div class="avatar" style="background:linear-gradient(135deg,#7FE7EC,#19A7B0)">LP</div>
+        <h3>Dr. Lena Park</h3><div class="role">Family &amp; Kids · Sample</div>
+        <p>Gentle family care and anxious-patient friendly appointments, at your pace.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="reviews" id="reviews">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow">Patient stories</span>
+      <h2>Calm visits. Clear prices. Happy smiles.</h2>
+      <p>Sample reviews shown for this demo concept.</p>
+    </div>
+    <div class="rev-grid">
+      <article class="card rev">
+        <div class="stars">★★★★★</div>
+        <p>"They showed me the price before starting and it never changed. First dentist visit where I felt zero pressure."</p>
+        <div class="who"><div><b>Emily R.</b><span>Cleaning &amp; check-up</span></div><span class="pill pill-sample">Sample</span></div>
+      </article>
+      <article class="card rev">
+        <div class="stars">★★★★★</div>
+        <p>"My implant was explained step by step with a 3D preview. The result feels like my own tooth."</p>
+        <div class="who"><div><b>Marcus T.</b><span>Dental implant</span></div><span class="pill pill-sample">Sample</span></div>
+      </article>
+      <article class="card rev">
+        <div class="stars">★★★★★</div>
+        <p>"Booked online in the morning, seen the same afternoon. My daughter now asks when her next visit is."</p>
+        <div class="who"><div><b>Priya S.</b><span>Kids' dentistry</span></div><span class="pill pill-sample">Sample</span></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section id="book">
+  <div class="wrap book-grid">
+    <div>
+      <span class="eyebrow">Book a visit</span>
+      <h2 style="margin:16px 0">Pick a time. We confirm by phone.</h2>
+      <p style="color:var(--muted);font-size:18px">Choose a slot that suits you — the clinic calls to confirm, so nothing is ever double-booked.</p>
+      <ol class="steps">
+        <li><span class="step-n">1</span><div><b>Send the form</b><span>Tell us the treatment and your preferred time.</span></div></li>
+        <li><span class="step-n">2</span><div><b>We call to confirm</b><span>A real person confirms your slot and answers questions.</span></div></li>
+        <li><span class="step-n">3</span><div><b>Visit &amp; smile</b><span>Arrive, relax, and leave with a clear plan.</span></div></li>
+      </ol>
+      <div class="hours">
+        <h3 style="margin-bottom:14px">Opening hours <span class="pill pill-sample" style="margin-left:8px">Sample</span></h3>
+        <table>
+          <tr><td>Monday – Friday</td><td>8:30 AM – 6:30 PM</td></tr>
+          <tr><td>Saturday</td><td>9:00 AM – 2:00 PM</td></tr>
+          <tr><td>Sunday</td><td>Closed</td></tr>
+          <tr><td>Emergency line</td><td>Sample: (555) 010-2030</td></tr>
+        </table>
+      </div>
+      <div class="map-block">
+        <svg width="34" height="34" viewBox="0 0 24 24" fill="none" style="margin-bottom:10px"><path d="M12 21s7-5.6 7-11a7 7 0 1 0-14 0c0 5.4 7 11 7 11Z" stroke="#19D3DA" stroke-width="2"/><circle cx="12" cy="10" r="2.6" fill="#19D3DA"/></svg>
+        <div><b style="color:var(--ink)">Google Map placeholder</b><br>Sample address: 120 Clarity Avenue, Suite 4</div>
+      </div>
+    </div>
+    <form class="book" onsubmit="return false">
+      <h3 style="font-size:24px;margin-bottom:6px">Request an appointment</h3>
+      <p style="color:var(--muted);font-size:15px;margin-bottom:26px">Demo form — it sends nothing. On the live site, the clinic confirms every request by phone.</p>
+      <div class="form-grid">
+        <div><label for="name">Full name</label><input id="name" type="text" placeholder="Your name"></div>
+        <div><label for="phone">Phone</label><input id="phone" type="tel" placeholder="(555) 000-0000"></div>
+        <div><label for="treat">Treatment</label>
+          <select id="treat"><option>Cleaning &amp; check-up</option><option>Teeth whitening</option><option>Dental implant</option><option>Clear aligners</option><option>Kids' dentistry</option><option>Emergency care</option></select>
+        </div>
+        <div><label for="time">Preferred time</label>
+          <select id="time"><option>Tomorrow · 10:30 AM</option><option>Tomorrow · 4:00 PM</option><option>Friday · 11:15 AM</option><option>First available</option></select>
+        </div>
+        <div class="full"><label for="notes">Anything we should know?</label><textarea id="notes" rows="3" placeholder="Pain, anxiety, insurance questions…"></textarea></div>
+      </div>
+      <p class="form-note">By sending, you agree to a confirmation call. No spam, no obligation — sample wording for this demo.</p>
+      <button class="btn btn-accent" type="submit">Request my appointment</button>
+    </form>
+  </div>
+</section>
+
+<section id="faq" style="padding-top:0">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow">FAQ</span>
+      <h2>Questions, answered clearly.</h2>
+    </div>
+    <div class="faq-list">
+      <details open><summary>Is the price I see the price I pay?</summary><p>Sample answer: prices here are starting points. At your visit you receive an exact written quote before treatment begins — and it does not change mid-treatment.</p></details>
+      <details><summary>How does booking confirmation work?</summary><p>Sample answer: you pick a preferred slot, then the clinic phones you to confirm. This keeps the calendar accurate and lets you ask questions first.</p></details>
+      <details><summary>I'm anxious about dentists. Can you help?</summary><p>Sample answer: yes — tell us in the form. We schedule longer, calmer appointments, explain each step, and stop whenever you need a break.</p></details>
+      <details><summary>Do you offer payment plans?</summary><p>Sample answer: larger treatments like implants and aligners can be split into monthly instalments, confirmed in writing before you start.</p></details>
+      <details><summary>Where are you located?</summary><p>Sample answer: 120 Clarity Avenue, Suite 4, with parking nearby. The live site embeds a Google Map here.</p></details>
+    </div>
+  </div>
+</section>
+
+<div class="wrap">
+  <div class="cta">
+    <span class="eyebrow">Ready when you are</span>
+    <h2>Your clearest smile starts with one visit.</h2>
+    <p>Book a check-up today and get a transparent plan — no pressure, no surprises.</p>
+    <a class="btn btn-accent" href="#book">Book an appointment</a>
+  </div>
+</div>
+
+<footer>
+  <div class="wrap">
+    <div class="foot">
+      <div><b style="color:var(--ink)">Clarity Dental Studio</b><br>Sample address: 120 Clarity Avenue, Suite 4<br>Sample phone: (555) 010-2030</div>
+      <div>Services<br>Implants<br>Doctors<br>Book a visit</div>
+      <div>Mon–Fri 8:30–6:30<br>Sat 9:00–2:00<br>Sun closed</div>
+    </div>
+    <p class="demo-note">Demo concept by Riyadreacts — sample copy, not a live clinic website. All prices, reviews, doctors and hours are illustrative samples.</p>
+  </div>
+</footer>
+
+</body>
+</html>

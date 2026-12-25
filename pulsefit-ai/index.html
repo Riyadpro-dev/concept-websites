@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PulseFit AI — Demo Concept</title>
+<style>
+  :root{
+    --bg:#101214; --bg2:#15181B; --surface:#1C2024; --surface2:#23282E;
+    --line:rgba(255,255,255,.08);
+    --lime:#C6F135; --lime-dim:rgba(198,241,53,.14);
+    --text:#F4F6F0; --muted:#9BA3A8; --muted2:#6E767C;
+    --radius:24px; --radius-s:16px;
+    --font:"Inter","Segoe UI",system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{background:var(--bg);color:var(--text);font-family:var(--font);overflow-x:hidden;line-height:1.55;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:1200px;margin:0 auto;padding:0 24px}
+  a{color:inherit;text-decoration:none}
+  .eyebrow{font-size:12px;letter-spacing:.22em;text-transform:uppercase;color:var(--lime);font-weight:700}
+  .sample{display:inline-block;font-size:10px;letter-spacing:.14em;text-transform:uppercase;font-weight:700;color:#101214;background:var(--lime);border-radius:999px;padding:3px 10px;vertical-align:middle}
+  .sample.ghost{background:transparent;color:var(--lime);border:1px solid rgba(198,241,53,.45)}
+  h1{font-size:clamp(44px,7vw,84px);line-height:1.02;letter-spacing:-.03em;font-weight:800}
+  h2{font-size:clamp(32px,4.5vw,52px);line-height:1.08;letter-spacing:-.025em;font-weight:800}
+  h3{font-size:20px;font-weight:700;letter-spacing:-.01em}
+  .lead{font-size:18px;color:var(--muted);max-width:560px}
+  .btn{display:inline-flex;align-items:center;gap:8px;background:var(--lime);color:#101214;font-weight:700;font-size:16px;padding:16px 32px;border-radius:999px;border:none;cursor:pointer;transition:transform .15s ease}
+  .btn:hover{transform:translateY(-2px)}
+  .btn.ghost{background:transparent;color:var(--text);border:1px solid var(--line)}
+  section{padding:96px 0}
+
+  /* NAV */
+  nav{position:sticky;top:0;z-index:50;background:rgba(16,18,20,.82);backdrop-filter:blur(16px);border-bottom:1px solid var(--line)}
+  .nav-in{display:flex;align-items:center;justify-content:space-between;padding:16px 0;gap:16px}
+  .logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:20px;letter-spacing:-.02em;white-space:nowrap}
+  .logo-mark{width:36px;height:36px;border-radius:12px;background:var(--lime);display:grid;place-items:center;flex:none}
+  .nav-links{display:flex;gap:32px;color:var(--muted);font-size:15px}
+  .nav-links a:hover{color:var(--text)}
+  nav .btn{padding:12px 24px;font-size:15px;white-space:nowrap}
+
+  /* HERO */
+  .hero{position:relative;padding:88px 0 96px;background:
+    radial-gradient(720px 420px at 82% 8%,rgba(198,241,53,.16),transparent 62%),
+    radial-gradient(560px 380px at 6% 90%,rgba(198,241,53,.07),transparent 60%),
+    linear-gradient(180deg,#131619,#101214)}
+  .hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:56px;align-items:center}
+  .hero h1 span{color:var(--lime)}
+  .hero .lead{margin:24px 0 32px}
+  .hero-ctas{display:flex;gap:16px;flex-wrap:wrap;align-items:center}
+  .hero-note{margin-top:24px;color:var(--muted2);font-size:14px}
+  .hero-stats{display:flex;gap:40px;margin-top:48px;flex-wrap:wrap}
+  .hero-stats b{font-size:28px;display:block;letter-spacing:-.02em}
+  .hero-stats small{color:var(--muted);font-size:13px}
+
+  /* DASHBOARD MOCK */
+  .dash{background:linear-gradient(160deg,var(--surface2),var(--surface));border:1px solid var(--line);border-radius:var(--radius);padding:24px;box-shadow:0 40px 80px rgba(0,0,0,.5)}
+  .dash-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:20px}
+  .dash-head .hi{font-size:15px;color:var(--muted)}
+  .dash-head .hi b{color:var(--text);font-size:18px;display:block}
+  .avatar{width:44px;height:44px;border-radius:50%;background:linear-gradient(135deg,var(--lime),#7FB81E);display:grid;place-items:center;font-weight:800;color:#101214}
+  .score-row{display:grid;grid-template-columns:auto 1fr;gap:20px;align-items:center;background:rgba(0,0,0,.25);border:1px solid var(--line);border-radius:var(--radius-s);padding:20px;margin-bottom:16px}
+  .ring{position:relative;width:112px;height:112px}
+  .ring svg{transform:rotate(-90deg)}
+  .ring .num{position:absolute;inset:0;display:grid;place-items:center;text-align:center}
+  .ring .num b{font-size:30px;line-height:1}
+  .ring .num small{color:var(--muted);font-size:10px;letter-spacing:.12em;text-transform:uppercase}
+  .score-copy p{color:var(--muted);font-size:14px;margin-top:6px}
+  .mini-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  .mini{background:rgba(0,0,0,.25);border:1px solid var(--line);border-radius:var(--radius-s);padding:16px}
+  .mini small{color:var(--muted);font-size:12px;letter-spacing:.08em;text-transform:uppercase}
+  .mini b{font-size:24px;display:block;margin:4px 0 2px;letter-spacing:-.02em}
+  .mini span{color:var(--lime);font-size:13px;font-weight:600}
+  .bars{display:flex;align-items:flex-end;gap:6px;height:44px;margin-top:12px}
+  .bars i{flex:1;background:rgba(198,241,53,.25);border-radius:6px 6px 2px 2px;display:block}
+  .bars i.hot{background:var(--lime)}
+
+  /* STRIP */
+  .strip{border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:24px 0;background:var(--bg2)}
+  .strip-in{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;color:var(--muted);font-size:14px;font-weight:600;letter-spacing:.04em}
+  .strip-in b{color:var(--lime)}
+
+  /* SECTION HEADS */
+  .sec-head{max-width:640px;margin-bottom:48px}
+  .sec-head h2{margin:14px 0 16px}
+  .sec-head p{color:var(--muted);font-size:17px}
+
+  /* DETAIL SPLITS */
+  .split{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}
+  .split.flip .visual{order:-1}
+  .visual{background:linear-gradient(160deg,var(--surface2),var(--surface));border:1px solid var(--line);border-radius:var(--radius);padding:32px;min-height:340px}
+  .check{list-style:none;margin-top:28px;display:grid;gap:16px}
+  .check li{display:flex;gap:14px;color:var(--muted);font-size:16px}
+  .check li b{color:var(--text)}
+  .tick{flex:none;width:26px;height:26px;border-radius:50%;background:var(--lime-dim);color:var(--lime);display:grid;place-items:center;font-size:14px;font-weight:800;margin-top:1px}
+  .big-num{font-size:64px;font-weight:800;letter-spacing:-.03em;line-height:1}
+  .big-num small{font-size:20px;color:var(--muted);font-weight:600}
+  .visual .cap{color:var(--muted);font-size:14px;margin-top:8px}
+  .sleep-bars{display:flex;align-items:flex-end;gap:10px;height:150px;margin-top:32px}
+  .sleep-bars .col{flex:1;display:flex;flex-direction:column;align-items:center;gap:8px;height:100%;justify-content:flex-end}
+  .sleep-bars i{width:100%;border-radius:10px 10px 4px 4px;background:linear-gradient(180deg,var(--lime),rgba(198,241,53,.25));display:block}
+  .sleep-bars small{color:var(--muted2);font-size:11px}
+  .habit{display:flex;justify-content:space-between;align-items:center;padding:16px 0;border-bottom:1px solid var(--line)}
+  .habit:last-child{border-bottom:none}
+  .habit .l{display:flex;gap:14px;align-items:center}
+  .habit .dot{width:40px;height:40px;border-radius:12px;background:var(--lime-dim);display:grid;place-items:center}
+  .habit small{color:var(--muted);display:block;font-size:13px}
+  .streak{color:var(--lime);font-weight:700;font-size:14px;white-space:nowrap}
+  .macro{margin-top:20px}
+  .macro .row{display:flex;justify-content:space-between;font-size:14px;color:var(--muted);margin-bottom:8px}
+  .macro .row b{color:var(--text)}
+  .track{height:10px;border-radius:999px;background:rgba(255,255,255,.08);overflow:hidden}
+  .track i{display:block;height:100%;border-radius:999px;background:var(--lime)}
+
+  /* WEEKLY */
+  .weekly{background:var(--bg2);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+  .week-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:24px}
+  .wcard{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:28px}
+  .wcard small{color:var(--muted);font-size:12px;letter-spacing:.1em;text-transform:uppercase}
+  .wcard b{font-size:38px;display:block;margin:10px 0 4px;letter-spacing:-.03em}
+  .wcard p{color:var(--muted);font-size:14px}
+  .wcard .up{color:var(--lime);font-weight:700}
+
+  /* FEATURES */
+  .feat-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+  .fcard{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:32px}
+  .fcard .icon{width:52px;height:52px;border-radius:16px;background:var(--lime-dim);display:grid;place-items:center;margin-bottom:20px}
+  .fcard p{color:var(--muted);font-size:15px;margin-top:10px}
+
+  /* PRICING */
+  .price-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;align-items:stretch}
+  .pcard{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:36px;display:flex;flex-direction:column}
+  .pcard.hot{border-color:var(--lime);background:linear-gradient(170deg,rgba(198,241,53,.10),var(--surface) 55%)}
+  .pcard .amt{font-size:52px;font-weight:800;letter-spacing:-.03em;margin:16px 0 4px}
+  .pcard .amt small{font-size:16px;color:var(--muted);font-weight:600}
+  .pcard ul{list-style:none;margin:24px 0 32px;display:grid;gap:12px;color:var(--muted);font-size:15px;flex:1}
+  .pcard ul li::before{content:"✓ ";color:var(--lime);font-weight:800}
+  .pcard .btn{justify-content:center}
+
+  /* FAQ */
+  .faq{max-width:820px}
+  details{border-bottom:1px solid var(--line);padding:24px 0}
+  summary{font-size:18px;font-weight:700;cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:16px}
+  summary::after{content:"+";color:var(--lime);font-size:24px;line-height:1}
+  details[open ] summary::after{content:"–"}
+  details p{color:var(--muted);margin-top:14px;font-size:16px;max-width:680px}
+
+  /* CTA */
+  .cta{background:radial-gradient(640px 360px at 50% 0%,rgba(198,241,53,.18),transparent 65%),var(--bg2);border-top:1px solid var(--line);text-align:center}
+  .cta h2{max-width:680px;margin:14px auto 16px}
+  .cta p{color:var(--muted);max-width:520px;margin:0 auto 36px;font-size:17px}
+  form.join{display:flex;gap:12px;max-width:520px;margin:0 auto;flex-wrap:wrap;justify-content:center}
+  form.join input{flex:1;min-width:240px;background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:16px 24px;color:var(--text);font-size:16px;font-family:var(--font)}
+  form.join input::placeholder{color:var(--muted2)}
+  .form-note{margin-top:18px;color:var(--muted2);font-size:13px}
+
+  footer{border-top:1px solid var(--line);padding:40px 0;background:var(--bg)}
+  .foot{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;color:var(--muted);font-size:14px;align-items:center}
+
+  @media(max-width:900px){
+    .hero-grid,.split{grid-template-columns:1fr}
+    .split.flip .visual{order:0}
+    .week-grid{grid-template-columns:1fr 1fr}
+    .feat-grid,.price-grid{grid-template-columns:1fr 1fr}
+    .nav-links{display:none}
+    section{padding:72px 0}
+  }
+  @media(max-width:560px){
+    .wrap{padding:0 20px}
+    .week-grid,.feat-grid,.price-grid,.mini-grid{grid-template-columns:1fr}
+    .hero{padding:56px 0 72px}
+    .hero-ctas .btn{width:100%;justify-content:center}
+    .score-row{grid-template-columns:1fr;justify-items:start}
+    nav .btn{display:none}
+    .big-num{font-size:48px}
+    form.join .btn{width:100%;justify-content:center}
+  }
+</style>
+</head>
+<body>
+
+<!-- 1. NAV + HERO -->
+<nav>
+  <div class="wrap nav-in">
+    <a class="logo" href="#">
+      <span class="logo-mark"><svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M2 12h4l2.5-6 4 12 2.5-6H22" stroke="#101214" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+      PulseFit&nbsp;AI
+    </a>
+    <div class="nav-links">
+      <a href="#sleep">Sleep</a><a href="#habits">Habits</a><a href="#nutrition">Nutrition</a><a href="#pricing">Pricing</a><a href="#faq">FAQ</a>
+    </div>
+    <a class="btn" href="#join">Get early access</a>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <p class="eyebrow">AI Fitness Dashboard · <span class="sample ghost">Demo concept</span></p>
+      <h1 style="margin-top:18px">Your body,<br>decoded <span>daily.</span></h1>
+      <p class="lead">PulseFit AI turns sleep, training and nutrition into one clear readiness score — and tells you exactly what to do today. No guesswork, no 40-tab spreadsheets.</p>
+      <div class="hero-ctas">
+        <a class="btn" href="#join">Start free trial</a>
+        <a class="btn ghost" href="#weekly">See weekly summary</a>
+      </div>
+      <p class="hero-note">Sample concept — figures below are illustrative, not real user data.</p>
+      <div class="hero-stats">
+        <div><b>92</b><small>Readiness score · sample</small></div>
+        <div><b>7h 42m</b><small>Sleep last night · sample</small></div>
+        <div><b>18 days</b><small>Habit streak · sample</small></div>
+      </div>
+    </div>
+
+    <div class="dash" aria-label="PulseFit AI dashboard mock, sample data">
+      <div class="dash-head">
+        <div class="hi">Good morning<b>Hello, Alex</b></div>
+        <span class="sample">Sample data</span>
+        <div class="avatar">A</div>
+      </div>
+      <div class="score-row">
+        <div class="ring">
+          <svg width="112" height="112" viewBox="0 0 112 112">
+            <circle cx="56" cy="56" r="48" fill="none" stroke="rgba(255,255,255,.10)" stroke-width="10"/>
+            <circle cx="56" cy="56" r="48" fill="none" stroke="#C6F135" stroke-width="10" stroke-linecap="round" stroke-dasharray="301" stroke-dashoffset="24"/>
+          </svg>
+          <div class="num"><div><b>92</b><br><small>Ready</small></div></div>
+        </div>
+        <div class="score-copy">
+          <h3>You're primed to train hard</h3>
+          <p>Sleep debt cleared, HRV up 8% (sample). AI suggests intervals today, mobility tomorrow.</p>
+        </div>
+      </div>
+      <div class="mini-grid">
+        <div class="mini"><small>Sleep score</small><b>88</b><span>▲ 4 vs yesterday · sample</span>
+          <div class="bars"><i style="height:45%"></i><i style="height:60%"></i><i style="height:52%"></i><i style="height:72%"></i><i style="height:66%"></i><i style="height:84%"></i><i class="hot" style="height:96%"></i></div>
+        </div>
+        <div class="mini"><small>Strain today</small><b>14.2</b><span>Optimal zone · sample</span>
+          <div class="bars"><i style="height:30%"></i><i style="height:48%"></i><i class="hot" style="height:78%"></i><i style="height:58%"></i><i style="height:40%"></i><i style="height:64%"></i><i style="height:52%"></i></div>
+        </div>
+        <div class="mini"><small>Calories</small><b>1,840</b><span>of 2,400 goal · sample</span></div>
+        <div class="mini"><small>Steps</small><b>9,312</b><span>▲ 12% this week · sample</span></div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<div class="strip">
+  <div class="wrap strip-in">
+    <span><b>●</b> Sleep intelligence</span><span><b>●</b> Habit coaching</span><span><b>●</b> Nutrition balance</span><span><b>●</b> Recovery tracking</span><span><b>●</b> Weekly insights</span>
+  </div>
+</div>
+
+<!-- 2. SLEEP -->
+<section id="sleep">
+  <div class="wrap split">
+    <div>
+      <p class="eyebrow">Sleep Improve</p>
+      <h2 style="margin:14px 0 16px">Wake up knowing<br>exactly how you slept.</h2>
+      <p class="lead">Deep, REM and light stages broken down in plain language — with one AI nudge per night, not a wall of charts.</p>
+      <ul class="check">
+        <li><span class="tick">✓</span><span><b>Stage breakdown</b> — deep, REM and awake time, explained simply.</span></li>
+        <li><span class="tick">✓</span><span><b>Sleep debt tracker</b> — see what you owe your body this week.</span></li>
+        <li><span class="tick">✓</span><span><b>Smart wind-down</b> — bedtime shifts based on tomorrow's training.</span></li>
+      </ul>
+    </div>
+    <div class="visual">
+      <span class="sample">Sample</span>
+      <div class="big-num" style="margin-top:16px">7h 42m <small>last night</small></div>
+      <p class="cap">Deep 1h 38m · REM 1h 52m · Light 4h 12m — sample figures</p>
+      <div class="sleep-bars">
+        <div class="col"><i style="height:58%"></i><small>Mon</small></div>
+        <div class="col"><i style="height:66%"></i><small>Tue</small></div>
+        <div class="col"><i style="height:52%"></i><small>Wed</small></div>
+        <div class="col"><i style="height:74%"></i><small>Thu</small></div>
+        <div class="col"><i style="height:70%"></i><small>Fri</small></div>
+        <div class="col"><i style="height:88%"></i><small>Sat</small></div>
+        <div class="col"><i style="height:96%"></i><small>Sun</small></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 3. HABITS -->
+<section id="habits" style="background:var(--bg2);border-top:1px solid var(--line);border-bottom:1px solid var(--line)">
+  <div class="wrap split flip">
+    <div class="visual">
+      <span class="sample">Sample</span>
+      <div style="margin-top:12px">
+        <div class="habit"><div class="l"><span class="dot">🏃</span><div><b>Morning run</b><small>5 km · Zone 2 · sample</small></div></div><span class="streak">18-day streak</span></div>
+        <div class="habit"><div class="l"><span class="dot">💧</span><div><b>Hydration</b><small>2.4 L of 3 L · sample</small></div></div><span class="streak">80%</span></div>
+        <div class="habit"><div class="l"><span class="dot">🧘</span><div><b>Mobility</b><small>10 min hips &amp; spine · sample</small></div></div><span class="streak">12-day streak</span></div>
+        <div class="habit"><div class="l"><span class="dot">📵</span><div><b>No screens after 10pm</b><small>Wind-down rule · sample</small></div></div><span class="streak">6-day streak</span></div>
+      </div>
+    </div>
+    <div>
+      <p class="eyebrow">Improve Your Habits</p>
+      <h2 style="margin:14px 0 16px">Small habits.<br>Compounding results.</h2>
+      <p class="lead">PulseFit AI picks the one habit that moves your score most this week — then keeps the streak alive with gentle, well-timed nudges.</p>
+      <ul class="check">
+        <li><span class="tick">✓</span><span><b>Focus on today</b> — one priority, not twelve notifications.</span></li>
+        <li><span class="tick">✓</span><span><b>Streaks that forgive</b> — a missed day bends the plan, never breaks it.</span></li>
+        <li><span class="tick">✓</span><span><b>Chat history</b> — ask “why am I tired?” and get an answer from your data.</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- 4. NUTRITION -->
+<section id="nutrition">
+  <div class="wrap split">
+    <div>
+      <p class="eyebrow">Balance Your Nutrition</p>
+      <h2 style="margin:14px 0 16px">Eat for the<br>training you did.</h2>
+      <p class="lead">Calories and macros adjust to your strain and recovery — heavy day, more fuel. Rest day, lighter plate. Automatically.</p>
+      <ul class="check">
+        <li><span class="tick">✓</span><span><b>Photo logging</b> — snap a meal, AI estimates macros (sample).</span></li>
+        <li><span class="tick">✓</span><span><b>Protein first</b> — targets set from your bodyweight and goal.</span></li>
+        <li><span class="tick">✓</span><span><b>No guilt scores</b> — balance over the week, not perfection per meal.</span></li>
+      </ul>
+    </div>
+    <div class="visual">
+      <span class="sample">Sample</span>
+      <div class="big-num" style="margin-top:16px">1,840 <small>/ 2,400 kcal</small></div>
+      <p class="cap">Today's intake vs AI-adjusted goal — sample figures</p>
+      <div class="macro"><div class="row"><span>Protein</span><b>128g / 160g</b></div><div class="track"><i style="width:80%"></i></div></div>
+      <div class="macro"><div class="row"><span>Carbs</span><b>190g / 260g</b></div><div class="track"><i style="width:73%"></i></div></div>
+      <div class="macro"><div class="row"><span>Fat</span><b>58g / 80g</b></div><div class="track"><i style="width:72%"></i></div></div>
+      <div class="macro"><div class="row"><span>Water</span><b>2.4L / 3L</b></div><div class="track"><i style="width:80%"></i></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- 5. WEEKLY SUMMARY -->
+<section class="weekly" id="weekly">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="eyebrow">Weekly Health Summary</p>
+      <h2>Your week, in one glance.</h2>
+      <p>Every Monday, PulseFit AI summarises what improved, what slipped, and the single focus for the week ahead. All figures shown are sample data.</p>
+    </div>
+    <div class="week-grid">
+      <div class="wcard"><small>Avg readiness</small><b>86</b><p><span class="up">▲ 5 pts</span> vs last week · sample</p></div>
+      <div class="wcard"><small>Training load</small><b>5 sessions</b><p>2 hard · 2 easy · 1 mobility · sample</p></div>
+      <div class="wcard"><small>Sleep average</small><b>7h 18m</b><p><span class="up">▲ 24 min</span> vs last week · sample</p></div>
+      <div class="wcard"><small>Next focus</small><b>Protein</b><p>Hit 160g on training days · sample plan</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 6. FEATURES -->
+<section>
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="eyebrow">Why PulseFit AI</p>
+      <h2>Built like a coach,<br>not a spreadsheet.</h2>
+    </div>
+    <div class="feat-grid">
+      <div class="fcard"><div class="icon"><svg width="26" height="26" viewBox="0 0 24 24" fill="none"><path d="M2 12h4l2.5-6 4 12 2.5-6H22" stroke="#C6F135" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div><h3>One readiness score</h3><p>Sleep, HRV, strain and habits fused into a single number you can act on in five seconds.</p></div>
+      <div class="fcard"><div class="icon"><svg width="26" height="26" viewBox="0 0 24 24" fill="none"><path d="M21 12.8A9 9 0 1 1 11.2 3 7 7 0 0 0 21 12.8Z" stroke="#C6F135" stroke-width="2.2" stroke-linejoin="round"/></svg></div><h3>Sleep intelligence</h3><p>Stage-by-stage breakdowns and a bedtime that adapts to tomorrow's workout.</p></div>
+      <div class="fcard"><div class="icon"><svg width="26" height="26" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="#C6F135" stroke-width="2.2"/><path d="M12 7v5l3 3" stroke="#C6F135" stroke-width="2.2" stroke-linecap="round"/></svg></div><h3>Habit coaching</h3><p>One focus habit at a time, streaks that forgive, nudges that respect your day.</p></div>
+      <div class="fcard"><div class="icon"><svg width="26" height="26" viewBox="0 0 24 24" fill="none"><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M18.4 5.6l-2.1 2.1M7.7 16.3l-2.1 2.1" stroke="#C6F135" stroke-width="2.2" stroke-linecap="round"/></svg></div><h3>Adaptive nutrition</h3><p>Macro targets that flex with your training load — fuel the work, recover faster.</p></div>
+      <div class="fcard"><div class="icon"><svg width="26" height="26" viewBox="0 0 24 24" fill="none"><path d="M4 20V10M10 20V4M16 20v-8M22 20H2" stroke="#C6F135" stroke-width="2.2" stroke-linecap="round"/></svg></div><h3>Weekly summary</h3><p>A Monday report that reads like a coach wrote it: wins, slips, one next focus.</p></div>
+      <div class="fcard"><div class="icon"><svg width="26" height="26" viewBox="0 0 24 24" fill="none"><rect x="7" y="2" width="10" height="20" rx="2.5" stroke="#C6F135" stroke-width="2.2"/><path d="M11 18h2" stroke="#C6F135" stroke-width="2.2" stroke-linecap="round"/></svg></div><h3>Mobile-first</h3><p>Designed for the phone in your pocket — glanceable cards, zero clutter, dark by default.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 7. PRICING -->
+<section id="pricing" style="background:var(--bg2);border-top:1px solid var(--line);border-bottom:1px solid var(--line)">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="eyebrow">Pricing · <span class="sample ghost">Sample</span></p>
+      <h2>Simple plans,<br>serious coaching.</h2>
+      <p>Illustrative sample pricing for this demo concept — not a real offer.</p>
+    </div>
+    <div class="price-grid">
+      <div class="pcard">
+        <h3>Starter</h3>
+        <div class="amt">$0<small> / month · sample</small></div>
+        <ul><li>Readiness score</li><li>Sleep tracking</li><li>Basic habit streaks</li><li>Weekly summary</li></ul>
+        <a class="btn ghost" href="#join">Start free</a>
+      </div>
+      <div class="pcard hot">
+        <h3>Pro <span class="sample">Popular · sample</span></h3>
+        <div class="amt">$12<small> / month · sample</small></div>
+        <ul><li>Everything in Starter</li><li>AI coach chat</li><li>Adaptive nutrition</li><li>Recovery &amp; strain insights</li><li>Smart bedtime planning</li></ul>
+        <a class="btn" href="#join">Try Pro free</a>
+      </div>
+      <div class="pcard">
+        <h3>Team</h3>
+        <div class="amt">$29<small> / month · sample</small></div>
+        <ul><li>Everything in Pro</li><li>Coach dashboard</li><li>Shared challenges</li><li>Priority support</li></ul>
+        <a class="btn ghost" href="#join">Talk to us</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 8. FAQ -->
+<section id="faq">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="eyebrow">FAQ</p>
+      <h2>Questions, answered.</h2>
+    </div>
+    <div class="faq">
+      <details open><summary>Is PulseFit AI a real product?</summary><p>No — this page is a demo concept by Riyadreacts. Every number, score and price on it is sample copy created to show the design.</p></details>
+      <details><summary>How would the readiness score work?</summary><p>In the concept, sleep quality, heart-rate variability, training strain and habit consistency combine into one 0–100 score each morning, with a plain-language recommendation for the day.</p></details>
+      <details><summary>Which devices would it support?</summary><p>The concept is designed mobile-first and would sync with popular wearables and phone health data. No real integrations exist in this demo.</p></details>
+      <details><summary>Can I get a website like this for my business?</summary><p>Yes — this concept style (dark premium dashboard, clear data cards, one accent colour) can be adapted for fitness, clinic, salon or local-business websites. Use the form below in the real version; here it is a non-functional demo.</p></details>
+    </div>
+  </div>
+</section>
+
+<!-- 9. CTA -->
+<section class="cta" id="join">
+  <div class="wrap">
+    <p class="eyebrow">Early Access · Demo</p>
+    <h2>Train smarter,<br>starting tomorrow morning.</h2>
+    <p>Join the waitlist concept below. This form is a demo — it sends nothing and collects no data.</p>
+    <form class="join" onsubmit="return false">
+      <input type="email" placeholder="you@example.com" aria-label="Email address (demo)">
+      <button class="btn" type="submit">Join waitlist</button>
+    </form>
+    <p class="form-note">Demo form — nothing is sent or stored.</p>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap foot">
+    <span><b style="color:var(--text)">PulseFit AI</b> · Demo concept by Riyadreacts — sample copy.</span>
+    <span>Sleep · Habits · Nutrition · Recovery</span>
+  </div>
+</footer>
+
+</body>
+</html>

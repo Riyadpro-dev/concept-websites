@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Aurora Interiors — Interior Design Studio (Demo Concept)</title>
+<style>
+:root{
+  --ivory:#F7F1E8; --ivory-2:#EFE5D8; --charcoal:#26221E; --charcoal-2:#3A342D;
+  --terra:#C05F3C; --terra-dark:#9E4A2C; --sand:#D9C3A5; --muted:#7A6F62;
+  --radius:24px; --radius-in:16px;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:Georgia,'Times New Roman',serif;background:var(--ivory);color:var(--charcoal);overflow-x:hidden;line-height:1.55}
+.sans{font-family:-apple-system,'Segoe UI',Helvetica,Arial,sans-serif}
+.wrap{max-width:1200px;margin:0 auto;padding:0 24px}
+.eyebrow{font-family:-apple-system,'Segoe UI',Helvetica,Arial,sans-serif;font-size:12px;letter-spacing:3px;text-transform:uppercase;color:var(--terra);font-weight:700}
+h1{font-size:clamp(48px,8vw,96px);line-height:1.02;font-weight:400;letter-spacing:-1px}
+h2{font-size:clamp(34px,5vw,56px);line-height:1.08;font-weight:400;letter-spacing:-.5px}
+h3{font-size:22px;font-weight:400}
+p{font-size:17px}
+.btn{display:inline-block;font-family:-apple-system,'Segoe UI',Helvetica,Arial,sans-serif;font-size:15px;font-weight:700;padding:16px 32px;border-radius:999px;text-decoration:none;border:none;cursor:pointer}
+.btn-terra{background:var(--terra);color:#FFF7EE}
+.btn-ghost{background:transparent;color:var(--charcoal);border:1.5px solid var(--charcoal)}
+.pill{display:inline-block;font-family:-apple-system,'Segoe UI',Helvetica,Arial,sans-serif;font-size:12px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;padding:8px 16px;border-radius:999px;background:var(--charcoal);color:var(--ivory)}
+.sample{font-family:-apple-system,'Segoe UI',Helvetica,Arial,sans-serif;font-size:11px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:var(--terra-dark);background:#F3DFD2;padding:4px 10px;border-radius:999px}
+/* NAV */
+nav{position:sticky;top:0;z-index:50;background:rgba(247,241,232,.88);backdrop-filter:blur(14px);border-bottom:1px solid #E4D8C6}
+.nav-in{display:flex;align-items:center;justify-content:space-between;padding:16px 24px;max-width:1200px;margin:0 auto}
+.logo{font-size:24px;letter-spacing:.5px}
+.logo b{color:var(--terra);font-weight:400}
+.nav-links{display:flex;gap:32px;font-family:-apple-system,'Segoe UI',Helvetica,Arial,sans-serif;font-size:14px}
+.nav-links a{color:var(--charcoal);text-decoration:none}
+.nav-cta{font-family:-apple-system,'Segoe UI',Helvetica,Arial,sans-serif;font-size:14px;font-weight:700;background:var(--charcoal);color:var(--ivory);padding:12px 24px;border-radius:999px;text-decoration:none}
+/* HERO */
+.hero{position:relative;padding:88px 0 72px;background:radial-gradient(720px 460px at 85% 8%,#EBD9BE 0%,transparent 60%),radial-gradient(560px 420px at 6% 92%,#F0D9C8 0%,transparent 60%),linear-gradient(180deg,#F9F3EA,#F3EADA)}
+.hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:56px;align-items:center}
+.hero h1 em{color:var(--terra);font-style:italic}
+.hero-sub{font-size:19px;color:var(--charcoal-2);max-width:520px;margin:24px 0 32px}
+.hero-ctas{display:flex;gap:16px;flex-wrap:wrap}
+.hero-stats{display:flex;gap:40px;margin-top:48px;flex-wrap:wrap}
+.stat b{font-size:32px;font-weight:400;display:block}
+.stat span{font-family:-apple-system,'Segoe UI',Helvetica,Arial,sans-serif;font-size:13px;color:var(--muted)}
+.arch{border-radius:999px 999px var(--radius) var(--radius);background:linear-gradient(165deg,#E8C39A 0%,#C98A5E 38%,#8A5A3B 72%,#5C3D28 100%);min-height:560px;position:relative;overflow:hidden}
+.arch::before{content:"";position:absolute;inset:24px;border-radius:999px 999px 16px 16px;border:1.5px solid rgba(255,247,238,.55)}
+.arch-sun{position:absolute;width:190px;height:190px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#FFE9C4,#E8A56B 70%);top:88px;left:50%;transform:translateX(-50%)}
+.arch-floor{position:absolute;left:0;right:0;bottom:0;height:150px;background:linear-gradient(180deg,rgba(38,34,30,0),rgba(38,34,30,.55))}
+.chip{position:absolute;background:rgba(255,251,244,.94);border-radius:var(--radius-in);padding:14px 18px;font-family:-apple-system,'Segoe UI',Helvetica,Arial,sans-serif;box-shadow:0 18px 40px rgba(60,40,20,.25)}
+.chip b{display:block;font-size:16px}
+.chip span{font-size:12.5px;color:var(--muted)}
+.chip-1{left:24px;bottom:104px}
+.chip-2{right:24px;top:64px}
+/* MARQUEE */
+.marquee{background:var(--charcoal);color:var(--ivory);padding:18px 0;overflow:hidden;white-space:nowrap;font-size:18px;letter-spacing:2px}
+.marquee span{margin:0 28px}
+.marquee i{color:var(--terra);font-style:normal}
+/* SECTIONS */
+section{padding:96px 0}
+.sec-head{max-width:640px;margin-bottom:56px}
+.sec-head p{color:var(--charcoal-2);margin-top:16px;font-size:18px}
+/* GALLERY */
+.gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.proj{border-radius:var(--radius);overflow:hidden;background:#FFFDF8;box-shadow:0 10px 32px rgba(80,55,30,.10)}
+.proj-art{height:260px;position:relative}
+.proj-art::after{content:"";position:absolute;inset:16px;border:1.5px solid rgba(255,251,244,.5);border-radius:var(--radius-in)}
+.a1{background:linear-gradient(150deg,#EAD3B0,#C98A5E 60%,#7C4F30)}
+.a2{background:linear-gradient(150deg,#DCE3D2,#9DB08C 55%,#5A6B4C)}
+.a3{background:linear-gradient(150deg,#EFD9CF,#CE8B6D 55%,#8A4F38)}
+.a4{background:linear-gradient(150deg,#E6DECF,#B8A888 55%,#6E6046)}
+.a5{background:linear-gradient(150deg,#D8E0E4,#8FA6B2 55%,#4E6572)}
+.a6{background:linear-gradient(150deg,#F0E2C8,#D9A45B 55%,#8A5E28)}
+.proj-body{padding:24px}
+.proj-body h3{margin:8px 0 6px}
+.proj-body p{font-size:15px;color:var(--muted)}
+.proj-meta{display:flex;justify-content:space-between;align-items:center;margin-top:16px;font-family:-apple-system,'Segoe UI',Helvetica,Arial,sans-serif;font-size:13px;color:var(--charcoal-2)}
+/* PROCESS */
+.process{background:var(--charcoal);color:var(--ivory)}
+.process .sec-head p{color:#CFC4B2}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:24px}
+.step{background:var(--charcoal-2);border-radius:var(--radius);padding:32px 24px}
+.step-num{font-size:52px;color:var(--terra);line-height:1}
+.step h3{margin:16px 0 10px}
+.step p{font-size:15px;color:#CFC4B2}
+.step .when{display:inline-block;margin-top:16px;font-family:-apple-system,'Segoe UI',Helvetica,Arial,sans-serif;font-size:12px;letter-spacing:1.5px;text-transform:uppercase;color:var(--sand)}
+/* DETAIL */
+.detail-grid{display:grid;grid-template-columns:.95fr 1.05fr;gap:56px;align-items:center}
+.detail-art{border-radius:var(--radius);min-height:480px;background:linear-gradient(160deg,#EFE0C8,#D9B98C 45%,#A97B4F 80%);position:relative;overflow:hidden}
+.detail-art::before{content:"";position:absolute;width:300px;height:300px;border-radius:50%;border:2px solid rgba(255,251,244,.6);top:-90px;right:-90px}
+.detail-art::after{content:"";position:absolute;width:190px;height:190px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#FFE9C4,#D98E5F 75%);bottom:56px;left:48px}
+.checks{list-style:none;margin:28px 0}
+.checks li{padding:14px 0;border-bottom:1px solid #E4D8C6;font-size:17px;display:flex;gap:14px;align-items:baseline}
+.checks li::before{content:"✓";color:var(--terra);font-weight:700;font-family:-apple-system,'Segoe UI',Helvetica,Arial,sans-serif}
+.checks small{display:block;color:var(--muted);font-size:14px}
+/* PACKAGES */
+.packages{background:var(--ivory-2)}
+.pack-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;align-items:stretch}
+.pack{background:#FFFDF8;border-radius:var(--radius);padding:40px 32px;display:flex;flex-direction:column}
+.pack.featured{background:var(--charcoal);color:var(--ivory);transform:translateY(-12px)}
+.pack h3{font-size:26px;margin:12px 0 8px}
+.pack .price{font-size:48px;margin:16px 0 4px}
+.pack .per{font-family:-apple-system,'Segoe UI',Helvetica,Arial,sans-serif;font-size:13px;color:var(--muted)}
+.pack.featured .per{color:#CFC4B2}
+.pack ul{list-style:none;margin:24px 0 32px;flex:1}
+.pack li{padding:10px 0;border-bottom:1px solid rgba(122,111,98,.25);font-size:15.5px}
+.pack .btn{text-align:center}
+/* REVIEWS */
+.rev-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.rev{background:#FFFDF8;border-radius:var(--radius);padding:32px;box-shadow:0 10px 32px rgba(80,55,30,.08)}
+.stars{color:var(--terra);letter-spacing:4px;font-size:16px}
+.rev p{font-size:17px;margin:16px 0 24px}
+.rev-who{display:flex;align-items:center;gap:14px}
+.avatar{width:48px;height:48px;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#FFF7EE;font-family:-apple-system,'Segoe UI',Helvetica,Arial,sans-serif;font-weight:700}
+.rev-who b{display:block;font-family:-apple-system,'Segoe UI',Helvetica,Arial,sans-serif;font-size:15px}
+.rev-who span{font-family:-apple-system,'Segoe UI',Helvetica,Arial,sans-serif;font-size:13px;color:var(--muted)}
+/* CONSULT */
+.consult{background:linear-gradient(160deg,#33291F,#26221E 60%);color:var(--ivory)}
+.consult-grid{display:grid;grid-template-columns:1fr 1fr;gap:56px}
+.consult p.lead{color:#CFC4B2;font-size:18px;margin-top:16px;max-width:460px}
+.consult-info{margin-top:40px;display:grid;gap:16px;font-family:-apple-system,'Segoe UI',Helvetica,Arial,sans-serif;font-size:15px}
+.consult-info b{color:var(--sand)}
+form{background:rgba(255,251,244,.06);border:1px solid rgba(255,251,244,.16);border-radius:var(--radius);padding:32px}
+.field{margin-bottom:16px}
+label{display:block;font-family:-apple-system,'Segoe UI',Helvetica,Arial,sans-serif;font-size:13px;letter-spacing:1px;text-transform:uppercase;color:var(--sand);margin-bottom:8px}
+input,select,textarea{width:100%;padding:15px 16px;border-radius:var(--radius-in);border:1px solid rgba(255,251,244,.25);background:rgba(38,34,30,.6);color:var(--ivory);font-size:16px;font-family:-apple-system,'Segoe UI',Helvetica,Arial,sans-serif}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.form-note{font-family:-apple-system,'Segoe UI',Helvetica,Arial,sans-serif;font-size:12.5px;color:#B9AC97;margin-top:14px}
+form .btn{width:100%}
+/* FAQ */
+.faq-list{max-width:820px}
+details{border-bottom:1px solid #E4D8C6;padding:24px 0}
+summary{font-size:21px;cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:24px}
+summary::after{content:"+";color:var(--terra);font-family:-apple-system,'Segoe UI',Helvetica,Arial,sans-serif;font-weight:700}
+details p{color:var(--charcoal-2);margin-top:14px;max-width:700px}
+/* CTA + FOOTER */
+.cta{background:var(--terra);color:#FFF7EE;text-align:center;padding:88px 24px}
+.cta h2{max-width:760px;margin:0 auto 16px}
+.cta p{max-width:560px;margin:0 auto 32px;font-size:18px}
+.cta .btn{background:var(--charcoal);color:var(--ivory)}
+footer{background:var(--charcoal);color:#CFC4B2;padding:56px 0 40px}
+.foot-grid{display:flex;justify-content:space-between;gap:40px;flex-wrap:wrap}
+.foot-grid .logo{color:var(--ivory)}
+footer p{font-size:14.5px;max-width:360px;margin-top:12px}
+.foot-links{font-family:-apple-system,'Segoe UI',Helvetica,Arial,sans-serif;font-size:14px;display:grid;gap:10px}
+.foot-links a{color:#CFC4B2;text-decoration:none}
+.foot-base{border-top:1px solid #3A342D;margin-top:40px;padding-top:24px;font-family:-apple-system,'Segoe UI',Helvetica,Arial,sans-serif;font-size:13px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
+@media(max-width:900px){
+  .hero-grid,.detail-grid,.consult-grid{grid-template-columns:1fr}
+  .gallery,.pack-grid,.rev-grid{grid-template-columns:1fr 1fr}
+  .steps{grid-template-columns:1fr 1fr}
+  .pack.featured{transform:none}
+  .nav-links{display:none}
+  .arch{min-height:440px}
+}
+@media(max-width:560px){
+  .logo{font-size:19px;white-space:nowrap}
+  .nav-cta{font-size:12.5px;padding:10px 16px;white-space:nowrap}
+  .nav-in{padding:14px 16px;gap:12px}
+  section{padding:64px 0}
+  .hero{padding:56px 0 56px}
+  .gallery,.pack-grid,.rev-grid,.steps,.row2{grid-template-columns:1fr}
+  .hero-ctas .btn{flex:1;text-align:center}
+  .hero-stats{gap:24px}
+  .chip-2{display:none}
+  .arch{min-height:400px}
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-in">
+    <div class="logo">Aurora <b>Interiors</b></div>
+    <div class="nav-links">
+      <a href="#projects">Projects</a><a href="#process">Process</a><a href="#packages">Packages</a><a href="#faq">FAQ</a>
+    </div>
+    <a class="nav-cta" href="#consult">Book a consultation</a>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <span class="pill">Interior Design Studio · Demo Concept</span>
+      <h1 style="margin-top:24px">Homes that feel like <em>morning light.</em></h1>
+      <p class="hero-sub">Aurora Interiors designs calm, warm living spaces — from a single room refresh to a full home transformation, planned down to the last handle.</p>
+      <div class="hero-ctas">
+        <a class="btn btn-terra" href="#consult">Start your project</a>
+        <a class="btn btn-ghost" href="#projects">See recent work</a>
+      </div>
+      <div class="hero-stats">
+        <div class="stat"><b>120+</b><span>Rooms designed <span class="sample">Sample</span></span></div>
+        <div class="stat"><b>4.9/5</b><span>Client rating <span class="sample">Sample</span></span></div>
+        <div class="stat"><b>6 wks</b><span>Average project <span class="sample">Sample</span></span></div>
+      </div>
+    </div>
+    <div class="arch">
+      <div class="arch-sun"></div><div class="arch-floor"></div>
+      <div class="chip chip-2"><b>Next opening</b><span>2 consultation slots this month · Sample</span></div>
+      <div class="chip chip-1"><b>“It finally feels like us.”</b><span>Sample client review ★★★★★</span></div>
+    </div>
+  </div>
+</header>
+
+<div class="marquee"><span>Living Rooms</span><i>✦</i><span>Kitchens</span><i>✦</i><span>Bedrooms</span><i>✦</i><span>Home Offices</span><i>✦</i><span>Full Homes</span><i>✦</i><span>Styling</span></div>
+
+<section id="projects">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow">Selected Projects</span>
+      <h2>Recent rooms, real transformations</h2>
+      <p>Every project starts with how you actually live — then colour, light and furniture follow. Concept gallery, sample projects.</p>
+    </div>
+    <div class="gallery">
+      <article class="proj"><div class="proj-art a1"></div><div class="proj-body"><span class="sample">Sample project</span><h3>The Sunroom Apartment</h3><p>Warm minimal living room with terracotta accents and layered linen.</p><div class="proj-meta"><span>Living room · 3 weeks</span><span>From $2,400 · Sample</span></div></div></article>
+      <article class="proj"><div class="proj-art a2"></div><div class="proj-body"><span class="sample">Sample project</span><h3>Garden Kitchen</h3><p>Sage cabinetry, open shelving and a breakfast nook built for slow mornings.</p><div class="proj-meta"><span>Kitchen · 6 weeks</span><span>From $5,800 · Sample</span></div></div></article>
+      <article class="proj"><div class="proj-art a3"></div><div class="proj-body"><span class="sample">Sample project</span><h3>Clay &amp; Calm Bedroom</h3><p>Earthy plaster tones, low furniture and blackout-soft lighting layers.</p><div class="proj-meta"><span>Bedroom · 2 weeks</span><span>From $1,900 · Sample</span></div></div></article>
+      <article class="proj"><div class="proj-art a4"></div><div class="proj-body"><span class="sample">Sample project</span><h3>The Reading Loft</h3><p>Built-in shelving, a window seat and a desk that disappears at 6pm.</p><div class="proj-meta"><span>Home office · 4 weeks</span><span>From $3,200 · Sample</span></div></div></article>
+      <article class="proj"><div class="proj-art a5"></div><div class="proj-body"><span class="sample">Sample project</span><h3>Coastal Family Home</h3><p>Full-home refresh in washed blues, oak and washable everything.</p><div class="proj-meta"><span>Full home · 10 weeks</span><span>From $12,000 · Sample</span></div></div></article>
+      <article class="proj"><div class="proj-art a6"></div><div class="proj-body"><span class="sample">Sample project</span><h3>Golden Hour Dining</h3><p>Brass, walnut and candlelight warmth for eight around the table.</p><div class="proj-meta"><span>Dining · 3 weeks</span><span>From $2,700 · Sample</span></div></div></article>
+    </div>
+  </div>
+</section>
+
+<section class="process" id="process">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow">How It Works</span>
+      <h2>From first call to final cushion</h2>
+      <p>A clear four-step process, so you always know what happens next — and what it costs.</p>
+    </div>
+    <div class="steps">
+      <div class="step"><div class="step-num">01</div><h3>Consultation</h3><p>We walk your space together, talk budget honestly, and map what matters most.</p><span class="when">Week 1 · Free intro call</span></div>
+      <div class="step"><div class="step-num">02</div><h3>Design concept</h3><p>Moodboards, floor plan and a 3D preview of your room before anything is bought.</p><span class="when">Weeks 2–3 · Revisions included</span></div>
+      <div class="step"><div class="step-num">03</div><h3>Sourcing &amp; build</h3><p>We order, schedule trades and manage deliveries. You get photo updates, not headaches.</p><span class="when">Weeks 3–6 · Managed for you</span></div>
+      <div class="step"><div class="step-num">04</div><h3>Styling &amp; reveal</h3><p>Final styling day — art hung, shelves dressed, and your first evening in the new room.</p><span class="when">Final week · Walkthrough</span></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap detail-grid">
+    <div class="detail-art"></div>
+    <div>
+      <span class="eyebrow">The Aurora Detail</span>
+      <h2>Designed around your day, not a showroom</h2>
+      <ul class="checks">
+        <li><div>Light studied first<small>We plan furniture around where your sunlight actually falls.</small></div></li>
+        <li><div>Storage where life happens<small>Keys, chargers, school bags — every daily pile gets a home.</small></div></li>
+        <li><div>Materials that age well<small>Real wood, washable fabrics, finishes that forgive real life.</small></div></li>
+        <li><div>Budget in the open<small>Itemised list before we start. No surprise invoices, ever.</small></div></li>
+      </ul>
+      <a class="btn btn-terra" href="#packages">See packages</a>
+    </div>
+  </div>
+</section>
+
+<section class="packages" id="packages">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow">Packages</span>
+      <h2>Clear pricing, no guessing</h2>
+      <p>Sample prices for this demo concept — your quote is fixed in writing before work begins.</p>
+    </div>
+    <div class="pack-grid">
+      <div class="pack">
+        <span class="sample">Sample price</span><h3>Room Refresh</h3>
+        <div class="price">$890</div><div class="per">per room · design only</div>
+        <ul><li>Moodboard + colour palette</li><li>Floor plan to scale</li><li>Shopping list with links</li><li>1 revision round</li></ul>
+        <a class="btn btn-ghost" href="#consult">Choose Refresh</a>
+      </div>
+      <div class="pack featured">
+        <span class="sample">Most popular · Sample price</span><h3>Signature Room</h3>
+        <div class="price">$2,400</div><div class="per">per room · design + sourcing</div>
+        <ul><li>Everything in Refresh</li><li>3D room preview</li><li>We order &amp; track everything</li><li>Styling day included</li><li>2 revision rounds</li></ul>
+        <a class="btn btn-terra" href="#consult">Choose Signature</a>
+      </div>
+      <div class="pack">
+        <span class="sample">Sample price</span><h3>Full Home</h3>
+        <div class="price">$9,500</div><div class="per">whole home · end to end</div>
+        <ul><li>Every room, one vision</li><li>Trade &amp; contractor management</li><li>Custom furniture design</li><li>Final reveal + photo shoot</li></ul>
+        <a class="btn btn-ghost" href="#consult">Choose Full Home</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow">Client Words</span>
+      <h2>Loved by the people who live there</h2>
+    </div>
+    <div class="rev-grid">
+      <div class="rev"><div class="stars">★★★★★</div><p>“Our living room went from storage unit to the place everyone gathers. Worth every cent.”</p><div class="rev-who"><div class="avatar" style="background:#C05F3C">SM</div><div><b>Sarah M.</b><span>Sample review · Living room</span></div></div></div>
+      <div class="rev"><div class="stars">★★★★★</div><p>“They managed the builders, the deliveries, everything. I just came home to a finished kitchen.”</p><div class="rev-who"><div class="avatar" style="background:#5A6B4C">DK</div><div><b>Daniel K.</b><span>Sample review · Kitchen</span></div></div></div>
+      <div class="rev"><div class="stars">★★★★★</div><p>“The 3D preview sold it — and the real room looks even better than the render.”</p><div class="rev-who"><div class="avatar" style="background:#8A5E28">AR</div><div><b>Amira R.</b><span>Sample review · Bedroom</span></div></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="consult" id="consult">
+  <div class="wrap consult-grid">
+    <div>
+      <span class="eyebrow">Book a Consultation</span>
+      <h2>Tell us about your space</h2>
+      <p class="lead">A free 20-minute intro call. We listen first, then tell you honestly what your room needs — and what it doesn't.</p>
+      <div class="consult-info">
+        <div><b>Studio</b> · Sample address, Design District</div>
+        <div><b>Hours</b> · Mon–Sat, 9am–6pm (sample)</div>
+        <div><b>Email</b> · hello@example.com (sample)</div>
+      </div>
+    </div>
+    <form onsubmit="return false">
+      <div class="row2">
+        <div class="field"><label for="n">Your name</label><input id="n" type="text" placeholder="Jane Cooper"></div>
+        <div class="field"><label for="e">Email</label><input id="e" type="email" placeholder="jane@email.com"></div>
+      </div>
+      <div class="row2">
+        <div class="field"><label for="r">Room</label><select id="r"><option>Living room</option><option>Kitchen</option><option>Bedroom</option><option>Home office</option><option>Full home</option></select></div>
+        <div class="field"><label for="b">Budget</label><select id="b"><option>Under $2,000</option><option>$2,000 – $5,000</option><option>$5,000 – $15,000</option><option>$15,000+</option></select></div>
+      </div>
+      <div class="field"><label for="m">About your space</label><textarea id="m" rows="4" placeholder="Two-bed apartment, lots of light, zero storage…"></textarea></div>
+      <button class="btn btn-terra" type="submit">Request my free call</button>
+      <p class="form-note">Demo form — nothing is sent or stored. The studio confirms every consultation personally.</p>
+    </form>
+  </div>
+</section>
+
+<section id="faq">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow">FAQ</span>
+      <h2>Questions, answered</h2>
+    </div>
+    <div class="faq-list">
+      <details open><summary>How long does a room take?</summary><p>Most single rooms run 3–6 weeks from concept to styling day, depending on furniture lead times. Your timeline is agreed in writing before we start. (Sample answer)</p></details>
+      <details><summary>Do I have to buy everything new?</summary><p>No. We design around pieces you love and only replace what isn't working — many projects keep half the existing furniture.</p></details>
+      <details><summary>What if I don't like the concept?</summary><p>Every package includes revision rounds, and the 3D preview means you approve the room before a single item is ordered.</p></details>
+      <details><summary>Can you work with my contractor?</summary><p>Yes — we regularly partner with clients' own trades, or bring our trusted team if you prefer one point of contact.</p></details>
+      <details><summary>Is the first consultation really free?</summary><p>The 20-minute intro call is free with no obligation. A full in-home consultation is credited toward your package if you proceed.</p></details>
+    </div>
+  </div>
+</section>
+
+<div class="cta">
+  <h2>Your home, in its best light.</h2>
+  <p>Book a free intro call and let's talk about the room you've been meaning to fix.</p>
+  <a class="btn" href="#consult">Book my free call</a>
+</div>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <div class="logo">Aurora <b>Interiors</b></div>
+        <p>Interior design studio concept — warm, calm homes designed around real life.</p>
+      </div>
+      <div class="foot-links">
+        <a href="#projects">Projects</a><a href="#process">Process</a><a href="#packages">Packages</a><a href="#consult">Consultation</a>
+      </div>
+      <div class="foot-links">
+        <span>Mon–Sat · 9am–6pm (sample)</span>
+        <span>hello@example.com (sample)</span>
+        <span>Design District (sample)</span>
+      </div>
+    </div>
+    <div class="foot-base">
+      <span>Demo concept by Riyadreacts — sample copy.</span>
+      <span>Aurora Interiors · Concept</span>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
